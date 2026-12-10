@@ -1216,9 +1216,6 @@ body.product-mode ::selection {
 
 .product-topbar-nav .crossover-link {
     margin-top: 0;
-    font-size: 0.72rem;
-    color: #b0b0b0;
-    letter-spacing: 0.04em;
 }
 
 .product-topbar-nav .crossover-link:hover {
@@ -1378,6 +1375,19 @@ body.product-mode ::selection {
     object-fit: contain;
     padding: 8% 11%;
     box-sizing: border-box;
+}
+
+.product-tile.media-contain .product-tile-frame video {
+    object-fit: contain;
+}
+
+.product-tile.media-contain .product-tile-frame {
+    aspect-ratio: 80 / 41;
+}
+
+.product-tile.media-contain .product-tile-frame:after,
+.product-hero.media-contain:after {
+    box-shadow: none;
 }
 
 .product-tile:hover .product-tile-frame {
@@ -1556,6 +1566,15 @@ body.product-mode ::selection {
     background: var(--stage, #e7eeec);
 }
 
+.product-hero.media-contain video {
+    object-fit: contain;
+    aspect-ratio: 80 / 41;
+}
+
+.product-hero.media-contain {
+    background: transparent;
+}
+
 body.product-mode .gallery-item video {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -1717,6 +1736,12 @@ body.product-mode .gallery-caption {
 
 body.product-mode .gallery-caption span:first-child {
     color: #171717;
+}
+
+body.product-mode .formwork-gallery .gallery-caption {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
 }
 
 body.product-mode .gallery-item:hover img {

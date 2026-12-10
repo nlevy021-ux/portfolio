@@ -6,11 +6,13 @@
     project.build = `
     <div class="ut-process">
         <div class="ut-prose">
-            <p><strong>Capture:</strong>My recording loop captures three seconds of mono audio at a time. Each sample is analyzed before the next recording begins.</p>
-            <p><strong>Interpret:</strong>The trained six-category model scores possible readings of the voice. My application takes the highest-scoring label into the feedback logic.</p>
-            <p><strong>Respond:</strong>I added a change rule so the same label is not announced repeatedly. Local text-to-speech delivers the label, with a short coaching phrase for supported categories.</p>
-            <p><strong>Model development:</strong>I fine-tuned wav2vec2 on CREMA-D. The saved training run selected epoch 9 by macro F1, which gives each emotion category equal weight.</p>
-            <p><strong>Application and interaction:</strong>I built controls to start and stop listening, inspect the top prediction, and review confidence history and recent detections. The listening loop then connects these results to spoken feedback.</p>
+            <p><strong>Capture:</strong>I built a recording loop that listens through the microphone in three-second samples of mono audio at 16 kHz. Each sample is passed to the classifier before recording begins again.</p>
+            <p><strong>Interpret:</strong>For each sample, my fine-tuned wav2vec2 model scores six categories: anger, disgust, fear, happiness, neutral, and sadness. The application uses the highest-scoring category to decide what feedback to offer. It interprets the sound of the voice rather than transcribing the words.</p>
+            <p><strong>Respond:</strong>I turn the prediction into a short spoken cue, such as “This sounds angry.” For four categories, I also wrote a coaching phrase, such as “Try softening your tone and slowing down.” I added a rule that suppresses a cue when its label matches the last spoken label, so the system does not keep repeating the same feedback. Local text-to-speech delivers the cue through the selected audio output.</p>
+            <p><strong>Model development:</strong>I fine-tuned facebook/wav2vec2-base on CREMA-D to classify vocal emotion. I wrote a preparation script that groups recordings by speaker, using 5,967 clips from 73 speakers for training and 1,475 clips from 18 different speakers for validation. Keeping speakers separate lets me evaluate the model on voices it did not encounter during training.</p>
+            <p>I prepared the audio as mono waveforms at 16 kHz, randomly cropped recordings longer than six seconds, and padded samples to form batches. I configured a six-category classification head and trained for 10 epochs with a batch size of 8, a learning rate of 0.00002, a 10% warmup, and weight decay of 0.01.</p>
+            <p>I evaluated and saved a checkpoint after each epoch, selecting the model with the best macro F1, which gives each emotion category equal weight. Epoch 9 achieved 72.8% validation accuracy and 0.728 macro F1. These results describe performance on the held-out CREMA-D speakers; everyday conversation still needs separate evaluation.</p>
+            <p><strong>Application and interaction:</strong>I built the Python and Streamlit application around this listening and feedback loop. Start and stop controls let me manage a session, while the top prediction, confidence history, and timestamped detection log let me inspect what the model is doing alongside what I hear. The app can load my local fine-tuned checkpoint, connecting the training work to the spoken feedback.</p>
         </div>
         <div class="ut-flow" aria-label="Capture speech, estimate tone, deliver feedback">
             <section class="ut-step">

@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : '';
 
         return `
-            <article class="product-tile ${plate}"
+            <article class="product-tile ${plate}${project.mediaFit === 'contain' ? ' media-contain' : ''}"
                style="--stage: ${stage}; --pos: ${position}; --i: ${index};">
                 <a class="product-tile-frame" href="${project.url || '#'}">
                     ${tileMedia(project, lazy)}

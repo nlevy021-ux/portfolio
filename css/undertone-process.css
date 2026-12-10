@@ -29,6 +29,9 @@ body.product-mode .ut-prose strong { display: block; font-weight: 600; margin: 1
 }
 
 body.product-mode .section-content:has(.ut-process) { max-width: none; }
+body.product-mode:has(.ut-process .ut-prose) :is(#section-overview, #section-problem, #section-users) .section-content {
+    max-width: none;
+}
 .ut-process a:focus-visible { outline: 2px solid #9d7625; outline-offset: 4px; }
 
 /* Undertone's Process heading; other project pages keep their published styles. */

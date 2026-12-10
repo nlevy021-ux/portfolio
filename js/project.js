@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="index.html" class="logo">NOAH LEVY</a>
             <nav class="product-topbar-nav" aria-label="Product">
                 <a href="product.html">Work</a>
+                <a href="selected.html">Selected Works</a>
                 <a href="index.html">About</a>
                 <a href="art.html" class="crossover-link">View Art Practice</a>
             </nav>
@@ -207,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : '';
 
     const heroMedia = liveDemoHTML || (isCaseStudy && (project.heroVideo || project.image)
-        ? `<figure class="product-hero ${project.plate === 'inset' ? 'is-inset' : 'is-bleed'}${project.heroVideo ? ' has-video' : ''}" style="--stage: ${project.stage || '#111'}; --pos: ${project.imagePosition || 'center center'};">
+        ? `<figure class="product-hero ${project.plate === 'inset' ? 'is-inset' : 'is-bleed'}${project.mediaFit === 'contain' ? ' media-contain' : ''}${project.heroVideo ? ' has-video' : ''}" style="--stage: ${project.stage || '#111'}; --pos: ${project.imagePosition || 'center center'};">
                 ${project.heroVideo
                     ? `<video src="${project.heroVideo}" poster="${project.image || ''}" muted loop playsinline preload="metadata" data-autoplay disablepictureinpicture aria-label="${project.title}"></video>`
                     : `<img src="${project.image}" alt="${project.title}">`}

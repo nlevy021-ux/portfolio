@@ -1,3 +1,8 @@
+/* Match the introductory sections to the full-width Process section. */
+body.product-mode:has(.f1-process) :is(#section-overview, #section-problem, #section-users) .section-content {
+    max-width: none;
+}
+
 .f1-process .f1-intro { margin: 0 0 32px; font-size: 1rem; line-height: 1.7; }
 body.product-mode .f1-pipeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; list-style: none; padding: 0; margin: 0; }
 body.product-mode .case-study-content .f1-pipeline > li { margin: 0; }

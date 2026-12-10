@@ -20,19 +20,21 @@ window.projects = {
             detailedDescription: `
                 <p>Precedence is about what happens when representation begins to shape reality instead of simply capturing it. The project starts from Baudrillard’s idea that the map can come before the territory, where images no longer just point back to the real, but begin to produce it.</p>
 
-                <p>For this series, I begin with hand drawings and run them through a fixed SDXL Turbo image pipeline, then upscale them with Real-ESRGAN. The resulting images look like photographs of sculptures in architectural spaces, with specific lighting, shadows, and materials, even though the scenes never existed in front of a camera.</p>
+                <p>For this series, I make the original hand drawings and run them through an SDXL Turbo image-to-image pipeline, then upscale them with Real-ESRGAN. The resulting images look like photographs of sculptures in architectural spaces, with specific lighting, shadows, and materials, even though the scenes never existed in front of a camera.</p>
 
-                <p>Selected digital forms are then fabricated as real metal sculptures. In this process, the image becomes a kind of instruction for reality. The object does not come first; it follows the image, turning fabrication into a way of making the representation physically true.</p>
+                <p>I then fabricate selected digital forms as physical metal sculptures. In this process, the image becomes a kind of instruction for reality. The object does not come first; it follows the image, turning fabrication into a way of making the representation physically true.</p>
             `,
-            work: 'Seven still-life renders produced from original drawings via SDXL Turbo and Real-ESRGAN. Forms extracted from the generated compositions are fabricated as metal sculptures, closing the loop between indexical image and physical object.',
+            work: 'I made the original drawings, developed seven still-life renders using SDXL Turbo and Real-ESRGAN, and fabricated metal sculptures based on selected forms from the generated images.',
             process: `
-                <p><strong>Drawing:</strong> Hand drawings set the composition, gesture, and spatial relationships.</p>
+                <p><strong>Question:</strong> How can a generated image become a reference for making a physical object? I use a drawing-to-image-to-sculpture workflow to investigate how representation can direct material decisions.</p>
 
-                <p><strong>SDXL Turbo:</strong> Each drawing is run through an SDXL Turbo image-to-image pipeline with the same prompt language around geometric sculpture, architectural space, hard light, and mixed materials. The model keeps the structure of the drawing while adding surface, atmosphere, and a photographic quality.</p>
+                <p><strong>Drawing / Composition:</strong> I make each original drawing by hand, establishing the forms, proportions, gesture, perspective, and spatial relationships. This drawing becomes the image input for the rendering stage.</p>
 
-                <p><strong>Real-ESRGAN:</strong> The images are then upscaled to bring out sharper detail, texture, and light, so they read less like rough AI outputs and more like finished photographic images.</p>
+                <p><strong>Image-to-Image Pipeline:</strong> Each drawing is run through a custom SDXL Turbo image-to-image pipeline. The prompts are written using a shared vocabulary of geometric sculpture, architectural space, hard light, and mixed materials, and the model’s inference settings are tuned to refine the results. I direct the prompts toward materials and architectural views that resist a specific period or location: liminal interiors, familiar in their architectural language but unanchored in time and place. Within these spaces, material becomes an object of desire, its texture, reflectivity, and finish inviting an imagined encounter with something that has yet to exist. The model keeps the structure of the drawing while adding surface, atmosphere, and a photographic quality.</p>
 
-                <p><strong>Fabrication:</strong> Selected forms from the images are then translated into metal sculptures. The objects do not come before the images; they are built afterward, making the physical work follow the representation.</p>
+                <p><strong>Upscale and Finishing:</strong> I pass the selected images through Real-ESRGAN, incorporating patch generation into the upscaling stage to support larger images with finer detail. This gives the rendered surfaces and edges a sharper photographic finish.</p>
+
+                <p><strong>Physical Fabrication:</strong> I select forms from the generated scenes and fabricate the physical sculptures myself, using steel rod, vinyl, and iridescent film. The image becomes a reference for the physical work: I make material objects from forms first pictured in a scene that never existed in front of a camera.</p>
             `,
             url: 'project.html?id=precedence',
             images: [
@@ -350,19 +352,21 @@ window.projects = {
             detailedDescription: `
                 <p>Precedence is about what happens when representation begins to shape reality instead of simply capturing it. The project starts from Baudrillard’s idea that the map can come before the territory, where images no longer just point back to the real, but begin to produce it.</p>
 
-                <p>For this series, I begin with hand drawings and run them through a fixed SDXL Turbo image pipeline, then upscale them with Real-ESRGAN. The resulting images look like photographs of sculptures in architectural spaces, with specific lighting, shadows, and materials, even though the scenes never existed in front of a camera.</p>
+                <p>For this series, I make the original hand drawings and run them through an SDXL Turbo image-to-image pipeline, then upscale them with Real-ESRGAN. The resulting images look like photographs of sculptures in architectural spaces, with specific lighting, shadows, and materials, even though the scenes never existed in front of a camera.</p>
 
-                <p>Selected digital forms are then fabricated as real metal sculptures. In this process, the image becomes a kind of instruction for reality. The object does not come first; it follows the image, turning fabrication into a way of making the representation physically true.</p>
+                <p>I then fabricate selected digital forms as physical metal sculptures. In this process, the image becomes a kind of instruction for reality. The object does not come first; it follows the image, turning fabrication into a way of making the representation physically true.</p>
             `,
-            work: 'Seven still-life renders produced from original drawings via SDXL Turbo and Real-ESRGAN. Forms extracted from the generated compositions are fabricated as metal sculptures, closing the loop between indexical image and physical object.',
+            work: 'I made the original drawings, developed seven still-life renders using SDXL Turbo and Real-ESRGAN, and fabricated metal sculptures based on selected forms from the generated images.',
             process: `
-                <p><strong>Drawing:</strong> Hand drawings set the composition, gesture, and spatial relationships.</p>
+                <p><strong>Question:</strong> How can a generated image become a reference for making a physical object? I use a drawing-to-image-to-sculpture workflow to investigate how representation can direct material decisions.</p>
 
-                <p><strong>SDXL Turbo:</strong> Each drawing is run through an SDXL Turbo image-to-image pipeline with the same prompt language around geometric sculpture, architectural space, hard light, and mixed materials. The model keeps the structure of the drawing while adding surface, atmosphere, and a photographic quality.</p>
+                <p><strong>Drawing / Composition:</strong> I make each original drawing by hand, establishing the forms, proportions, gesture, perspective, and spatial relationships. This drawing becomes the image input for the rendering stage.</p>
 
-                <p><strong>Real-ESRGAN:</strong> The images are then upscaled to bring out sharper detail, texture, and light, so they read less like rough AI outputs and more like finished photographic images.</p>
+                <p><strong>Image-to-Image Pipeline:</strong> Each drawing is run through a custom SDXL Turbo image-to-image pipeline. The prompts are written using a shared vocabulary of geometric sculpture, architectural space, hard light, and mixed materials, and the model’s inference settings are tuned to refine the results. I direct the prompts toward materials and architectural views that resist a specific period or location: liminal interiors, familiar in their architectural language but unanchored in time and place. Within these spaces, material becomes an object of desire, its texture, reflectivity, and finish inviting an imagined encounter with something that has yet to exist. The model keeps the structure of the drawing while adding surface, atmosphere, and a photographic quality.</p>
 
-                <p><strong>Fabrication:</strong> Selected forms from the images are then translated into metal sculptures. The objects do not come before the images; they are built afterward, making the physical work follow the representation.</p>
+                <p><strong>Upscale and Finishing:</strong> I pass the selected images through Real-ESRGAN, incorporating patch generation into the upscaling stage to support larger images with finer detail. This gives the rendered surfaces and edges a sharper photographic finish.</p>
+
+                <p><strong>Physical Fabrication:</strong> I select forms from the generated scenes and fabricate the physical sculptures myself, using steel rod, vinyl, and iridescent film. The image becomes a reference for the physical work: I make material objects from forms first pictured in a scene that never existed in front of a camera.</p>
             `,
             url: 'project.html?id=precedence',
             images: [
@@ -620,6 +624,39 @@ window.projects = {
         }
     ],
     designEngineering: [
+        {
+            id: 'sculpture-render',
+            title: 'Formwork',
+            year: '2026',
+            medium: 'Design Engineering',
+            caseStudy: true,
+            kicker: 'Creative tools',
+            role: 'Product Design, Engineering',
+            focus: 'Artist-directed image and 3D exploration',
+            stack: ['React', 'TypeScript', 'Three.js', 'Node.js', 'Python', 'TripoSR'],
+            plate: 'bleed',
+            mediaFit: 'contain',
+            stage: '#f4f3ee',
+            image: 'assets/sculpture-render/poster.jpg',
+            heroVideo: 'assets/sculpture-render/demo.mp4',
+            indexLine: 'A creative workbench for developing sculpture and installation ideas through renders, editable 3D studies, and revisions.',
+            description: 'Formwork helps artists develop sculpture and installation ideas through image generation and editable 3D studies.',
+            overview: `<p>Formwork is a workbench for developing sculpture and installation ideas through image generation and editable 3D studies. Artists can move from a brief to a render, refine the form in 3D, and use those edits to guide the next revision.</p>`,
+            problem: `<p>Visualizing a sculpture, placing it in a space, evaluating the result, and working through revisions can take substantial time before fabrication begins. Artists need a way to explore alternatives while keeping control of the prompts, references, installation context, and form.</p>`,
+            users: `<p><strong>Artists and installation designers:</strong> Need to test forms in context, compare directions, and revise a promising study before committing to fabrication.</p>`,
+            build: `<p><strong>Application and data:</strong> I built the interface with React and TypeScript using Vite, with a Node.js HTTP server behind it. Projects, uploaded assets, render versions, comments, and 3D revisions are stored locally so earlier work can be reopened and branched.</p>
+                <p><strong>Image generation:</strong> The server turns the brief and selected references into a structured request for the OpenAI Images API. It uses image generation for a new mockup and image editing when a revision includes source images or a 3D guide. Sharp prepares uploaded images, crops, and masks before they enter the pipeline.</p>
+                <p><strong>Image to 3D:</strong> A selected sculpture region is cropped and optionally isolated with a painted mask or U2-Net foreground mask. A separate Python worker runs TripoSR to reconstruct a mesh from that single view. The server validates the resulting GLB and attaches it to the source render.</p>
+                <p><strong>Editing and iteration:</strong> Three.js renders the GLB in the browser and supports camera views, dimension changes, local mesh deformation, undo and redo, and GLB export. A shaded image captured from the edited study can be attached to the next image request, linking the 3D work back to a new render.</p>`,
+            url: 'project.html?id=sculpture-render',
+            galleryClass: 'formwork-gallery',
+            images: [
+                { url: 'assets/sculpture-render/01-welcome.png', title: 'Project start', materials: 'Create a new project or reopen a saved study. The local workspace keeps each project and its version history available.', layout: 'full' },
+                { url: 'assets/sculpture-render/02-prompt-references.png', title: 'Prompt & References', materials: 'Build the brief from a prompt, theme, sketches, reference images, and installation details; review it before generating.', layout: 'full' },
+                { url: 'assets/sculpture-render/03-render-studio.png', title: 'Render studio', materials: 'Review a mockup, add observations, compare versions, and branch a new render from an earlier result.', layout: 'full' },
+                { url: 'assets/sculpture-render/04-3d-editor.png', title: '3D Editor', materials: 'Isolate a sculpture, reconstruct or import a GLB, refine its form and dimensions, then use the saved study to guide another render.', layout: 'full' }
+            ]
+        },
         {
             id: 'f1-eeg',
             title: 'F1 Cognitive Telemetry',

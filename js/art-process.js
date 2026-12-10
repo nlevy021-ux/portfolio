@@ -7,7 +7,7 @@ window.artProcesses = {
                 <div class="process-flow" aria-label="Drawing to computational intervention to finished image">
                     <figure class="flow-stage">
                         <a class="flow-media" href="assets/precedence/process/green-drawing.jpg" target="_blank" rel="noopener"><img src="assets/precedence/process/green-drawing.jpg" alt="Original Green drawing with outlined forms and flat green color fields" loading="lazy" width="2100" height="1500"></a>
-                        <figcaption><span class="flow-label">01 / My drawing</span>I set the forms, perspective, and composition.</figcaption>
+                        <figcaption><span class="flow-label">01 / My drawing</span>I make the original drawing by hand, setting the forms, perspective, and composition.</figcaption>
                     </figure>
                     <span class="flow-arrow" aria-hidden="true">→</span>
                     <div class="flow-stage">
@@ -19,19 +19,12 @@ window.artProcesses = {
                             <span class="compute-arrow" aria-hidden="true">↓</span>
                             <div class="compute-node"><span>Real-ESRGAN</span>Upscale the image</div>
                         </div>
-                        <div class="flow-caption"><span class="flow-label">02 / My intervention</span>I write the prompts, run the rendering workflow, and choose which images to develop.</div>
+                        <div class="flow-caption"><span class="flow-label">02 / My intervention</span>I write the prompts, tune inference settings, incorporate patch generation for larger renders, and choose which images to develop.</div>
                         <details class="process-code">
                             <summary>How this works</summary>
-                            <p>I give SDXL Turbo my drawing and a prompt describing how I want the scene to look. It uses the drawing as a starting point and generates a new image with materials, lighting, and shadows.</p>
-                            <p>I then use Real-ESRGAN to increase the image’s resolution.</p>
-                            <p class="code-caption">Photographic-finish settings from my FLUX script. The artwork shown uses SDXL Turbo and Real-ESRGAN.</p>
-                            <pre><code>$Prompt    = "turn this into a real photograph, preserve exact geometry and composition, real materials, subtle imperfections, natural lighting, slight camera softness, believable reflections, documentary photography, shot on pentax 67, 55mm lens"
-$Width     = 896
-$Height    = 640
-$Steps     = 2
-$Guidance  = 3.5
-$Strength  = 0.2
-$Device    = "cuda"</code></pre>
+                            <p>I use two inputs for SDXL Turbo: my drawing establishes the composition, and my text prompt describes the materials, architectural setting, and lighting. I choose which generated images to develop.</p>
+                            <p>I tune SDXL Turbo’s inference settings to refine the generated images.</p>
+                            <p>I then pass the selected images through Real-ESRGAN, incorporating patch generation into the upscaling stage to support larger images with finer detail, before fabricating selected forms as physical sculptures myself.</p>
                         </details>
                     </div>
                     <span class="flow-arrow" aria-hidden="true">→</span>
