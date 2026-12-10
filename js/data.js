@@ -465,28 +465,32 @@ window.projects = {
                 <p>Speculum Cerebri is built in TouchDesigner as a real-time feedback system that translates a viewer’s brain activity into visual transformation.</p>
 
                 <strong>System pipeline:</strong>
-                <ul>
-                    <li>Live EEG data is captured using a four-channel OpenBCI headset.</li>
-                    <li>Signals are filtered into standard frequency bands and normalized against a rolling baseline.</li>
-                    <li>Emotional control parameters (e.g., calm, focus, energy, excitement) are derived using ratios between frequency bands and smoothed to reduce noise.</li>
-                </ul>
+                <div class="speculum-pipeline-panels">
+                    <ol class="speculum-pipeline-steps" aria-label="Four steps from EEG capture to the final image">
+                        <li><span class="speculum-step-number" aria-hidden="true">01</span><div><h3>Capture</h3><p>A four-channel OpenBCI headset captures the viewer’s live EEG signals.</p></div></li>
+                        <li><span class="speculum-step-number" aria-hidden="true">02</span><div><h3>Separate bands &amp; measure power</h3><p>Signals are separated into delta, theta, alpha, beta, and gamma bands. Band power is calculated alongside a rolling baseline.</p></div></li>
+                        <li><span class="speculum-step-number" aria-hidden="true">03</span><div><h3>Derive emotional indices</h3><p>Band-power ratios and variation produce six control indices: calm, focus, dream, chaos, energy, and excitement. The indices are normalized to 0–1 and smoothed.</p></div></li>
+                        <li><span class="speculum-step-number" aria-hidden="true">04</span><div><h3>Generate the final image</h3><p>The leading index selects a reference image to combine with the original artwork. Other indices adjust blending, noise, the prompt, diffusion strength, and saturation to shape the final image.</p></div></li>
+                    </ol>
+                    <figure class="speculum-pipeline-figure">
+                        <a href="https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/screenshot-2025-07-21-095347_orig.png" target="_blank" rel="noopener" aria-label="Open the EEG-to-image system diagram at full size">
+                            <img src="https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/screenshot-2025-07-21-095347_orig.png" alt="Speculum Cerebri system diagram: EEG-to-image pipeline" loading="lazy">
+                        </a>
+                        <figcaption>EEG-to-image pipeline · Click to view at full size.</figcaption>
+                    </figure>
+                </div>
 
                 <strong>Visual generation:</strong>
-                <ul>
-                    <li>Every few seconds, the dominant emotional state is identified.</li>
-                    <li>A texture is selected from a labeled image dataset based on the detected emotion.</li>
-                    <li>The selected texture is blended with the base artwork, with blend strength determined by emotional intensity.</li>
-                    <li>An adaptive text prompt is selected from emotion-specific descriptors, directly tied to the current emotional state.</li>
-                </ul>
+                <p>I assembled a collection of 500 images, organized into six emotional categories and ranked within each category. The collection brings together artworks from the Renaissance through contemporary practice and across different styles. I chose this range to keep the system’s visual vocabulary from being confined to a single period or aesthetic tradition.</p>
+                <p>The collection defines the visual references through which the system interprets the viewer’s response. Its categories and rankings establish associations between emotional index scores and images. These associations shape the interpretation that appears on screen, making the selection of reference images part of the authorship of the work.</p>
+                <p>The transformation begins with the original artwork. The EEG-derived emotional index scores select a corresponding image from the ranked collection, which is then combined with the original. Other scores modulate the blending, diffusion strength, and compositional attributes. The scores therefore influence both which visual reference enters the image and how strongly it changes the artwork. Emotion-specific descriptors also supply an adaptive text prompt for the diffusion stage.</p>
 
                 <strong>AI transformation &amp; output:</strong>
-                <ul>
-                    <li>The blended image and emotion-driven text prompt are fed into a real-time diffusion model.</li>
-                    <li>EEG-derived control values determine how strongly the model transforms the image.</li>
-                    <li>Final post-processing (color, contrast, saturation) is continuously modulated by live EEG input.</li>
-                </ul>
+                <p>The combined image and adaptive prompt enter the diffusion model, which transforms this composite into a new interpretation. Live EEG-derived values continue to modulate the transformation and the final color, contrast, and saturation. As the viewer encounters the changing image, their response becomes input for the next transformation, forming a loop between looking and image-making.</p>
 
-                <p>The system updates continuously, producing an evolving image that reflects how the viewer’s perception and emotional state shift as they engage with the work.</p>
+                <strong>Current limitation &amp; future development:</strong>
+                <p>The current system requires blending with an image from the 500-image collection, so its interpretations remain tied to that vocabulary and the associations built into its organization. I want to expand the range of possible combinations while retaining a relationship between the viewer’s response and the resulting image.</p>
+                <p>A possible next step is procedural content generation: using rules to combine multiple references, vary their spatial arrangement, and generate blending masks before diffusion. Emotional index scores could guide these operations, allowing a wider range of compositions than selecting a single reference image. This is a proposed extension that still needs to be implemented and evaluated.</p>
             `,
             url: 'project.html?id=speculum-cerebri',
             images: [
@@ -524,12 +528,6 @@ window.projects = {
                     url: 'https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/las-meninas-velasquez_orig.jpg',
                     title: 'Speculum Cerebri - Las Meninas',
                     materials: 'TouchDesigner, Python, OpenBCI, OSC',
-                    layout: 'full'
-                },
-                {
-                    url: 'https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/screenshot-2025-07-21-095347_orig.png',
-                    title: 'System Diagram',
-                    materials: 'EEG to Image Pipeline',
                     layout: 'full'
                 }
             ]

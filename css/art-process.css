@@ -27,6 +27,30 @@
 .process-code > :last-child { margin-bottom: 0; }
 .project-full-col { min-width: 0; }
 
+/* Keep Speculum Cerebri's pipeline readable as a compact, expandable overview. */
+.section-content:has(.speculum-pipeline-panels) > p { width: 100%; max-width: none; }
+.speculum-pipeline-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2vw, 32px); align-items: start; margin: 24px auto 40px; }
+.section-content .speculum-pipeline-steps { list-style: none; margin: 0; padding: 0; }
+.section-content .speculum-pipeline-steps > li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; margin: 0; padding: 20px 0; border-top: 1px solid #dcdcd7; }
+.speculum-step-number { padding-top: 3px; font-size: 0.7rem; letter-spacing: 0.06em; color: #888; }
+.speculum-pipeline-steps h3 { font-size: 0.95rem; line-height: 1.4; font-weight: 600; margin: 0 0 8px; color: #292929; }
+.section-content .speculum-pipeline-steps p { font-size: 0.88rem; line-height: 1.65; margin: 0; color: #666; }
+.speculum-pipeline-figure { min-width: 0; width: 100%; margin: 0; }
+.speculum-pipeline-figure a { display: block; cursor: zoom-in; }
+.speculum-pipeline-figure img { display: block; width: 100%; height: auto; max-height: min(440px, 60vh); object-fit: contain; object-position: center; }
+.speculum-pipeline-figure figcaption { margin-top: 10px; font-size: 0.8rem; line-height: 1.5; color: #666; text-align: center; }
+.speculum-pipeline-figure a:focus-visible { outline: 2px solid #222; outline-offset: 5px; }
+@media (min-width: 901px) {
+    .speculum-pipeline-panels { align-items: stretch; margin-bottom: 64px; }
+    .speculum-pipeline-figure { position: relative; }
+    .speculum-pipeline-figure a { position: absolute; inset: 0; }
+    .speculum-pipeline-figure img { width: 100%; height: 100%; max-height: none; object-position: center; }
+    .speculum-pipeline-figure figcaption { position: absolute; top: 100%; left: 0; right: 0; }
+}
+@media (max-width: 900px) {
+    .speculum-pipeline-panels { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
 /* Project navigation: identity, page sections, then other destinations. */
 .project-sidebar .logo { margin-bottom: 0; }
 .project-sidebar .sidebar-header { margin-bottom: 36px; }
