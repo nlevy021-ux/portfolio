@@ -57,21 +57,29 @@ window.projects = {
             year: '2026',
             medium: 'Photography',
             image: 'assets/pareidolia/eyes.png',
-            description: 'A project about pareidolia, computer vision, and how human ways of seeing become embedded in the datasets and systems trained on them.',
+            description: 'A photographic investigation of how learned visual associations and an authored vocabulary turn resemblance into a new image.',
             detailedDescription: `
-                <p>Pareidolia is the tendency to see meaning in ambiguous forms—most often faces, figures, or familiar shapes in random patterns.</p>
-
-                <p>This project looks at the relationship between that human impulse and computer vision. The photographs begin with ordinary scenes that contain accidental resemblances, small visual moments that can be read in more than one way. When these images are passed through a computer vision system, the model produces its own labels and predictions, often with confidence even when the image is uncertain or ambiguous.</p>
-
-                <p>The work is about the space between human misrecognition and machine misclassification. Because datasets are labeled, organized, and designed by people, they carry human assumptions into the systems trained on them. In that sense, computer vision does not simply extend sight. It can also scale up the same biases, habits, and mistakes already present in human perception.</p>
+                <p>Pareidolia begins with my photographs of ordinary scenes whose forms invite another reading. I built a Python pipeline that isolates regions of each photograph, compares them with a vocabulary of possible identities, and uses image editing to make a selected resemblance visible.</p>
+                <p>The work asks how a way of naming becomes a way of seeing. OpenCLIP brings associations learned from image–text training; my vocabulary defines the readings available to the system. I choose which interpretation to develop, and the image-editing model gives it a photographic presence within the original scene.</p>
+                <p>The resulting image makes an association appear physically present. A familiar setting becomes uncertain as one form takes on another identity. The project locates authorship across the photograph, the categories offered to the model, and my decision to turn a suggested resemblance into an image.</p>
             `,
-            work: 'Nine photographs of ambiguous everyday scenes paired with computer vision outputs. Each pairing shows a moment where human pareidolia and algorithmic prediction meet, overlap, or misread the image in different ways.',
+            work: 'Nine photographic works developed from my original photographs through a custom Python pipeline combining SAM 2 segmentation, OpenCLIP vocabulary ranking, and masked image editing.',
             process: `
-                <p><strong>Human reading:</strong> Each image is considered through what a viewer might project onto it: a face, a figure, a body, or another familiar form. This makes the act of misreading visible instead of treating it as a private reaction.</p>
+                <p><strong>Question:</strong> How does a system’s vocabulary shape what it can see, and what happens when a suggested resemblance is given the appearance of photographic evidence?</p>
 
-                <p><strong>Computer vision:</strong> The same images are run through a computer vision model, which returns labels, categories, and confidence scores. These outputs show how the system interprets ambiguity through the categories it has been trained to recognize.</p>
+                <p><strong>Source Material:</strong> I photograph ordinary scenes, drawn to materials and objects that seem to hold the possibility of another identity or use. Their shapes, surfaces, and placement suggest associations beyond their immediate function. I begin with these moments of uncertainty, where something familiar appears available to become something else.</p>
 
-                <p><strong>Comparison:</strong> Human readings and model predictions are shown together to trace how perception moves from individual sight, to labeled datasets, to automated systems. The project asks what happens when the human habit of seeing patterns everywhere becomes part of a machine’s way of seeing.</p>
+                <p><strong>Isolating Forms:</strong> I built a Python workflow around SAM 2, an image segmentation model that identifies regions and returns masks defining their boundaries. My code keeps regions occupying 1–65% of the frame, excluding tiny fragments and broad areas such as sky or walls. This focuses the workflow on forms that can be reinterpreted while retaining the surrounding scene. It keeps up to 12 regions, ranked by the model’s predicted mask quality, and crops each with 16 pixels of surrounding context for classification. These boundaries determine which part of the photograph is offered for another reading.</p>
+
+                <p><strong>Visual Vocabulary:</strong> I assembled a vocabulary of 253 forms and materials that could plausibly emerge from the shapes and textures in my photographs. It moves between bodily, natural, manufactured, and atmospheric references, allowing an ordinary scene to acquire an unfamiliar identity while retaining a visible connection to its source. Labels such as “moth wing,” “weathered tarp,” and “specter” offer different ways to read a silhouette, surface, or shadow. The vocabulary acts as an authored constraint: changing its words changes the identities the photograph can acquire.</p>
+
+                <p><strong>Ranking Resemblance:</strong> I use pretrained OpenCLIP ViT-B-32 with LAION-2B weights for zero-shot comparison. My code encodes each label through five photographic text templates, averages and normalizes those text embeddings, and compares them with the normalized embedding of each image crop using cosine similarity. The workflow returns the top four labels per region. In a saved Yellow Road run, one region offers readings including “moth wing,” “hammered metal,” and “weathered tarp.” These scores rank resemblance within the supplied vocabulary; they do not establish what the photographed object actually is.</p>
+
+                <p><strong>Choosing an Interpretation:</strong> I review the candidate readings and choose which to generate, with the option to develop several from the same region. The ranking offers possibilities; my selection determines which association becomes part of the work. This version uses pretrained weights, with the intervention concentrated in vocabulary, region selection, prompt construction, and editorial decisions.</p>
+
+                <p><strong>Image Transformation:</strong> My code combines the selected label with an edit template and sends the source photograph, a region mask, and the prompt to the OpenAI image-edit API. Saved runs use gpt-image-2. The prompt asks the model to transform the selected area while retaining its silhouette, scale, perspective, and contact with surrounding objects, as well as the scene’s lighting and camera angle. Its documentary photographic language aims to make the new identity appear to belong within the existing scene.</p>
+
+                <p><strong>Tracing the Transformation:</strong> I save the source image, region masks, candidate scores, selected labels, edit prompts, and generated outputs for comparison. This record lets me trace how a photograph becomes a crop, a ranked description, an instruction, and finally a transformed image. The result remains shaped by the vocabulary and the model’s learned associations, as well as by what the image editor changes.</p>
             `,
             url: 'project.html?id=pareidolia',
             galleryClass: 'gallery-equal-pairs',
@@ -389,21 +397,29 @@ window.projects = {
             year: '2026',
             medium: 'Technology',
             image: 'assets/pareidolia/eyes.png',
-            description: 'A project about pareidolia, computer vision, and how human ways of seeing become embedded in the datasets and systems trained on them.',
+            description: 'A photographic investigation of how learned visual associations and an authored vocabulary turn resemblance into a new image.',
             detailedDescription: `
-                <p>Pareidolia is the tendency to see meaning in ambiguous forms—most often faces, figures, or familiar shapes in random patterns.</p>
-
-                <p>This project looks at the relationship between that human impulse and computer vision. The photographs begin with ordinary scenes that contain accidental resemblances, small visual moments that can be read in more than one way. When these images are passed through a computer vision system, the model produces its own labels and predictions, often with confidence even when the image is uncertain or ambiguous.</p>
-
-                <p>The work is about the space between human misrecognition and machine misclassification. Because datasets are labeled, organized, and designed by people, they carry human assumptions into the systems trained on them. In that sense, computer vision does not simply extend sight. It can also scale up the same biases, habits, and mistakes already present in human perception.</p>
+                <p>Pareidolia begins with my photographs of ordinary scenes whose forms invite another reading. I built a Python pipeline that isolates regions of each photograph, compares them with a vocabulary of possible identities, and uses image editing to make a selected resemblance visible.</p>
+                <p>The work asks how a way of naming becomes a way of seeing. OpenCLIP brings associations learned from image–text training; my vocabulary defines the readings available to the system. I choose which interpretation to develop, and the image-editing model gives it a photographic presence within the original scene.</p>
+                <p>The resulting image makes an association appear physically present. A familiar setting becomes uncertain as one form takes on another identity. The project locates authorship across the photograph, the categories offered to the model, and my decision to turn a suggested resemblance into an image.</p>
             `,
-            work: 'Nine photographs of ambiguous everyday scenes paired with computer vision outputs. Each pairing shows a moment where human pareidolia and algorithmic prediction meet, overlap, or misread the image in different ways.',
+            work: 'Nine photographic works developed from my original photographs through a custom Python pipeline combining SAM 2 segmentation, OpenCLIP vocabulary ranking, and masked image editing.',
             process: `
-                <p><strong>Human reading:</strong> Each image is considered through what a viewer might project onto it: a face, a figure, a body, or another familiar form. This makes the act of misreading visible instead of treating it as a private reaction.</p>
+                <p><strong>Question:</strong> How does a system’s vocabulary shape what it can see, and what happens when a suggested resemblance is given the appearance of photographic evidence?</p>
 
-                <p><strong>Computer vision:</strong> The same images are run through a computer vision model, which returns labels, categories, and confidence scores. These outputs show how the system interprets ambiguity through the categories it has been trained to recognize.</p>
+                <p><strong>Source Material:</strong> I photograph ordinary scenes, drawn to materials and objects that seem to hold the possibility of another identity or use. Their shapes, surfaces, and placement suggest associations beyond their immediate function. I begin with these moments of uncertainty, where something familiar appears available to become something else.</p>
 
-                <p><strong>Comparison:</strong> Human readings and model predictions are shown together to trace how perception moves from individual sight, to labeled datasets, to automated systems. The project asks what happens when the human habit of seeing patterns everywhere becomes part of a machine’s way of seeing.</p>
+                <p><strong>Isolating Forms:</strong> I built a Python workflow around SAM 2, an image segmentation model that identifies regions and returns masks defining their boundaries. My code keeps regions occupying 1–65% of the frame, excluding tiny fragments and broad areas such as sky or walls. This focuses the workflow on forms that can be reinterpreted while retaining the surrounding scene. It keeps up to 12 regions, ranked by the model’s predicted mask quality, and crops each with 16 pixels of surrounding context for classification. These boundaries determine which part of the photograph is offered for another reading.</p>
+
+                <p><strong>Visual Vocabulary:</strong> I assembled a vocabulary of 253 forms and materials that could plausibly emerge from the shapes and textures in my photographs. It moves between bodily, natural, manufactured, and atmospheric references, allowing an ordinary scene to acquire an unfamiliar identity while retaining a visible connection to its source. Labels such as “moth wing,” “weathered tarp,” and “specter” offer different ways to read a silhouette, surface, or shadow. The vocabulary acts as an authored constraint: changing its words changes the identities the photograph can acquire.</p>
+
+                <p><strong>Ranking Resemblance:</strong> I use pretrained OpenCLIP ViT-B-32 with LAION-2B weights for zero-shot comparison. My code encodes each label through five photographic text templates, averages and normalizes those text embeddings, and compares them with the normalized embedding of each image crop using cosine similarity. The workflow returns the top four labels per region. In a saved Yellow Road run, one region offers readings including “moth wing,” “hammered metal,” and “weathered tarp.” These scores rank resemblance within the supplied vocabulary; they do not establish what the photographed object actually is.</p>
+
+                <p><strong>Choosing an Interpretation:</strong> I review the candidate readings and choose which to generate, with the option to develop several from the same region. The ranking offers possibilities; my selection determines which association becomes part of the work. This version uses pretrained weights, with the intervention concentrated in vocabulary, region selection, prompt construction, and editorial decisions.</p>
+
+                <p><strong>Image Transformation:</strong> My code combines the selected label with an edit template and sends the source photograph, a region mask, and the prompt to the OpenAI image-edit API. Saved runs use gpt-image-2. The prompt asks the model to transform the selected area while retaining its silhouette, scale, perspective, and contact with surrounding objects, as well as the scene’s lighting and camera angle. Its documentary photographic language aims to make the new identity appear to belong within the existing scene.</p>
+
+                <p><strong>Tracing the Transformation:</strong> I save the source image, region masks, candidate scores, selected labels, edit prompts, and generated outputs for comparison. This record lets me trace how a photograph becomes a crop, a ranked description, an instruction, and finally a transformed image. The result remains shaped by the vocabulary and the model’s learned associations, as well as by what the image editor changes.</p>
             `,
             url: 'project.html?id=pareidolia',
             galleryClass: 'gallery-equal-pairs',

@@ -1157,70 +1157,21 @@ body.product-mode ::selection {
 }
 
 .product-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
+    width: min(1200px, calc(100% - 80px));
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 26px 56px 20px;
-    background: rgba(245, 244, 241, 0.86);
-    backdrop-filter: saturate(1.2) blur(16px);
-    border-bottom: 1px solid rgba(23, 23, 23, 0.06);
+    padding: 32px 0;
+    border-bottom: 1px solid #ddd;
+    color: #1a1a1a;
+    font-feature-settings: normal;
 }
 
-.product-topbar .logo {
-    margin-bottom: 0;
-    font-size: 0.84rem;
-    letter-spacing: 0.18em;
-    font-weight: 700;
-}
-
-.product-topbar .logo:after {
-    height: 1px;
-    background-color: #171717;
-}
-
-.product-topbar-nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-}
-
-.product-topbar-nav a {
-    font-size: 0.8rem;
-    font-weight: 400;
-    color: #8a8a8a;
-    letter-spacing: 0.02em;
-    position: relative;
-}
-
-.product-topbar-nav a.active {
-    color: #171717;
-}
-
-.product-topbar-nav a.active:after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -6px;
-    height: 1px;
-    background: #171717;
-}
-
-.product-topbar-nav a:hover {
-    color: #171717;
-}
-
-.product-topbar-nav .crossover-link {
-    margin-top: 0;
-}
-
-.product-topbar-nav .crossover-link:hover {
-    color: #171717;
-}
+.product-topbar .logo { margin: 0; flex-shrink: 0; }
+.product-topbar-nav { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 0.85rem; color: #666; }
+.product-topbar-nav a:hover { color: #111; }
 
 .product-topbar-nav a:focus-visible,
 .product-tile:focus-visible,
@@ -1232,7 +1183,7 @@ body.product-mode ::selection {
 
 .product-subnav {
     position: sticky;
-    top: 67px;
+    top: 0;
     z-index: 29;
     display: flex;
     gap: 28px;
@@ -1807,7 +1758,6 @@ body.product-mode .project-section {
         border-top: 1px solid #ddd;
     }
 
-    .product-topbar,
     .product-subnav,
     .product-main,
     body.product-mode .main-content {
@@ -1815,21 +1765,8 @@ body.product-mode .project-section {
         padding-right: 16px;
     }
 
-    .product-topbar {
-        padding-top: 12px;
-        padding-bottom: 12px;
-        gap: 12px;
-        flex-wrap: nowrap;
-    }
-
-    .product-topbar-nav {
-        gap: 14px;
-        flex-wrap: nowrap;
-        justify-content: flex-end;
-    }
-
     .product-subnav {
-        top: 45px;
+        top: 0;
         gap: 18px;
         padding-top: 12px;
         padding-bottom: 12px;
@@ -1912,17 +1849,8 @@ body.product-mode .project-section {
 }
 
 @media (max-width: 360px) {
-    .product-topbar {
-        flex-wrap: wrap;
-    }
-
-    .product-topbar-nav {
-        width: 100%;
-        justify-content: flex-start;
-    }
-
     .product-subnav {
-        top: 73px;
+        top: 0;
     }
 }
 
@@ -2587,4 +2515,9 @@ body.product-mode .project-section {
     .pm-copy {
         font-size: 0.88rem;
     }
+}
+
+@media (max-width: 768px) {
+    .product-topbar { width: calc(100% - 32px); align-items: flex-start; flex-direction: column; padding: 24px 0; gap: 20px; }
+    .product-topbar-nav { gap: 12px 20px; }
 }

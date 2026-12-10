@@ -36,10 +36,6 @@ window.artProcesses = {
             </div>`
     },
     pareidolia: {
-        description: 'A photographic exploration of how computational interpretation can turn an ambiguous resemblance into a visible transformation.',
-        detailedDescription: `
-            <p>Pareidolia is the tendency to see familiar forms in ambiguous images. I use my photographs as the starting point for a system that proposes alternate readings, then makes a selected interpretation visible through image editing.</p>
-            <p>A cactus, facade, or road marking takes on a different identity within a recognizable scene. The project asks how the categories built into vision models shape what they find in an image, and how my choices influence the result.</p>`,
         process: `
             <div class="process-story">
                 <div class="process-original">${window.projects.photography.find(project => project.id === 'pareidolia').process}</div>
@@ -50,34 +46,30 @@ window.artProcesses = {
                     </figure>
                     <span class="flow-arrow" aria-hidden="true">→</span>
                     <div class="flow-stage">
-                        <div class="flow-compute" aria-label="Pipeline diagram: SAM 2 isolates a region, GPT-4o proposes readings, I choose an interpretation, image API edits the region">
+                        <div class="flow-compute" aria-label="Pipeline diagram: SAM 2 isolates regions, OpenCLIP ranks vocabulary labels, I choose an interpretation, image API edits the region">
                             <span class="compute-caption">Pipeline diagram</span>
-                            <div class="compute-node"><span>SAM 2 + GPT-4o</span>Isolate → propose readings</div>
+                            <div class="compute-node"><span>SAM 2 + OpenCLIP</span>Isolate → rank vocabulary</div>
                             <span class="compute-arrow" aria-hidden="true">↓</span>
                             <div class="compute-node human-node"><span>My selection</span>Choose an interpretation</div>
                             <span class="compute-arrow" aria-hidden="true">↓</span>
-                            <div class="compute-node"><span>Image-edit API</span>Photograph + mask + prompt</div>
+                            <div class="compute-node"><span>gpt-image-2</span>Photograph + mask + prompt</div>
                         </div>
-                        <div class="flow-caption"><span class="flow-label">02 / My intervention</span>My code connects region selection, scoring, and image editing. I choose which interpretation to pursue.</div>
+                        <div class="flow-caption"><span class="flow-label">02 / My intervention</span>I connect segmentation, vocabulary ranking, and masked editing in Python. I choose which resemblance to make visible.</div>
                         <details class="process-code">
                             <summary>How this works</summary>
-                            <p>The code compares the suggested interpretations: how closely each one matches the shape and texture in the photograph, how unexpected it is, and how believable it might look.</p>
-                            <p>It adds these scores together to put the suggestions in order. I choose which one to use; the highest score does not make a suggestion “correct.”</p>
-                            <p class="code-caption">From my scoring code: each weight sets how much that quality counts toward the total.</p>
-                            <pre><code>final = (
-    weights.shape * shape
-    + weights.texture * texture
-    + weights.uncanny * cand.uncanny
-    + weights.plausibility * cand.plausibility
-    + weights.composition * composition
-)</code></pre>
-                            <p class="code-caption">“Composition” accounts for how much of the photograph the selected area occupies.</p>
+                            <p>OpenCLIP compares each region crop with my 253-label vocabulary. For each label, my code averages five photographic text descriptions into one normalized embedding, then compares it with the normalized image embedding.</p>
+                            <p class="code-caption">From the classifier: rank labels by cosine similarity and retain the top candidates.</p>
+                            <pre><code>sims = (img_feat @ txt.T).squeeze(0).float().cpu().numpy()
+order = np.argsort(-sims)
+top_idx = order[:k]
+top_sims = sims[top_idx]</code></pre>
+                            <p>The saved runs usually retain four labels per region. Any displayed percentages are normalized within that shortlist; they are not calibrated probabilities of an object’s identity. I choose which reading to turn into an edit.</p>
                         </details>
                     </div>
                     <span class="flow-arrow" aria-hidden="true">→</span>
                     <figure class="flow-stage">
                         <a class="flow-media" href="assets/pareidolia/cactus.png" target="_blank" rel="noopener"><img src="assets/pareidolia/cactus.png" alt="Edited cactus image with stems resembling flat cut-paper forms" loading="lazy" width="768" height="1024"></a>
-                        <figcaption><span class="flow-label">03 / Edited image</span><em>Cactus.</em> The stems now look like cut paper against the orange wall.</figcaption>
+                        <figcaption><span class="flow-label">03 / Edited image</span><em>Cactus.</em> A selected resemblance made visible within the original scene.</figcaption>
                     </figure>
                 </div>
 

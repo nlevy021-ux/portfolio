@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!yearFiltersContainer || !mediumFiltersContainer) return;
 
         if (workFiltersContainer) {
-            [['Selected work', 'selected'], ['All work', 'all']].forEach(([label, value]) => {
+            [['Selected Art', 'selected'], ['All Art', 'all']].forEach(([label, value]) => {
                 const btn = createFilterBtn(label, 'work', value);
                 const li = document.createElement('li');
                 li.appendChild(btn);

@@ -37,11 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
         topbar.className = 'product-topbar';
         topbar.innerHTML = `
             <a href="index.html" class="logo">NOAH LEVY</a>
-            <nav class="product-topbar-nav" aria-label="Product">
+            <nav class="product-topbar-nav" aria-label="Portfolio">
                 <a href="product.html">Work</a>
-                <a href="selected.html">Selected Works</a>
-                <a href="index.html">About</a>
-                <a href="art.html" class="crossover-link">View Art Practice</a>
+                <a href="selected.html">Selected Portfolio</a>
+                <a href="index.html">Home</a>
+                <a href="art.html">Art Practice</a>
             </nav>
         `;
         document.body.insertBefore(topbar, document.body.firstChild);
