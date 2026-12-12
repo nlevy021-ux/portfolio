@@ -86,13 +86,13 @@ window.projects = {
             images: [
                 { url: 'assets/pareidolia/cactus.png', title: 'Cactus', materials: '2026', layout: 'half-left' },
                 { url: 'assets/pareidolia/rome.png', title: 'Rome', materials: '2026', layout: 'half-right' },
-                { url: 'assets/pareidolia/fireplace.png', title: 'Fireplace', materials: '2026', layout: 'half-left' },
-                { url: 'assets/pareidolia/yellow-road.png', title: 'Yellow Road', materials: '2026', layout: 'half-right' },
-                { url: 'assets/pareidolia/kitchen.png', title: 'Kitchen', materials: '2026', layout: 'half-left' },
-                { url: 'assets/pareidolia/pool.png', title: 'Pool', materials: '2026', layout: 'half-right' },
+                { url: 'assets/pareidolia/fireplace.png', title: 'Fireplace', materials: '2026', layout: 'full' },
+                { url: 'assets/pareidolia/yellow-road.png', title: 'Yellow Road', materials: '2026', layout: 'half-left' },
+                { url: 'assets/pareidolia/kitchen.png', title: 'Kitchen', materials: '2026', layout: 'half-right' },
+                { url: 'assets/pareidolia/pool.png', title: 'Pool', materials: '2026', layout: 'full' },
                 { url: 'assets/pareidolia/window.png', title: 'Window', materials: '2026', layout: 'half-left' },
                 { url: 'assets/pareidolia/eyes.png', title: 'Eyes', materials: '2026', layout: 'half-right' },
-                { url: 'assets/pareidolia/suitcases.png', title: 'Suitcases', materials: '2026', layout: 'half-left' }
+                { url: 'assets/pareidolia/suitcases.png', title: 'Suitcases', materials: '2026', layout: 'full pareidolia-single-small' }
             ]
         },
         {
@@ -426,13 +426,13 @@ window.projects = {
             images: [
                 { url: 'assets/pareidolia/cactus.png', title: 'Cactus', materials: '2026', layout: 'half-left' },
                 { url: 'assets/pareidolia/rome.png', title: 'Rome', materials: '2026', layout: 'half-right' },
-                { url: 'assets/pareidolia/fireplace.png', title: 'Fireplace', materials: '2026', layout: 'half-left' },
-                { url: 'assets/pareidolia/yellow-road.png', title: 'Yellow Road', materials: '2026', layout: 'half-right' },
-                { url: 'assets/pareidolia/kitchen.png', title: 'Kitchen', materials: '2026', layout: 'half-left' },
-                { url: 'assets/pareidolia/pool.png', title: 'Pool', materials: '2026', layout: 'half-right' },
+                { url: 'assets/pareidolia/fireplace.png', title: 'Fireplace', materials: '2026', layout: 'full' },
+                { url: 'assets/pareidolia/yellow-road.png', title: 'Yellow Road', materials: '2026', layout: 'half-left' },
+                { url: 'assets/pareidolia/kitchen.png', title: 'Kitchen', materials: '2026', layout: 'half-right' },
+                { url: 'assets/pareidolia/pool.png', title: 'Pool', materials: '2026', layout: 'full' },
                 { url: 'assets/pareidolia/window.png', title: 'Window', materials: '2026', layout: 'half-left' },
                 { url: 'assets/pareidolia/eyes.png', title: 'Eyes', materials: '2026', layout: 'half-right' },
-                { url: 'assets/pareidolia/suitcases.png', title: 'Suitcases', materials: '2026', layout: 'half-left' }
+                { url: 'assets/pareidolia/suitcases.png', title: 'Suitcases', materials: '2026', layout: 'full pareidolia-single-small' }
             ]
         },
         {

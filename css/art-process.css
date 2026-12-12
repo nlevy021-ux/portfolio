@@ -27,6 +27,34 @@
 .process-code > :last-child { margin-bottom: 0; }
 .project-full-col { min-width: 0; }
 
+/* Keep Pareidolia's single-image rows centered and fully visible. */
+.project-gallery.gallery-equal-pairs .gallery-item.full {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.project-gallery.gallery-equal-pairs .gallery-item.full img {
+    width: auto;
+    height: auto;
+    max-width: 85%;
+    max-height: 75svh;
+    margin: 0 auto;
+    object-fit: contain;
+}
+.project-gallery.gallery-equal-pairs .gallery-item.full:hover img { transform: none; }
+.project-gallery.gallery-equal-pairs .gallery-item.pareidolia-single-small img {
+    /* Both sources are 1024px tall; scale by their width ratio, 682 / 768. */
+    width: calc(44.40104167% - 17.76041667px);
+    max-width: none;
+    max-height: none;
+}
+@media (max-width: 768px) {
+    .project-gallery.gallery-equal-pairs .gallery-item.pareidolia-single-small img {
+        width: 88.80208333%;
+        max-height: none;
+    }
+}
+
 /* Keep Speculum Cerebri's pipeline readable as a compact, expandable overview. */
 .section-content:has(.speculum-pipeline-panels) > p { width: 100%; max-width: none; }
 .speculum-pipeline-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2vw, 32px); align-items: start; margin: 24px auto 40px; }

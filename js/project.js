@@ -4,6 +4,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const projectId = urlParams.get('id');
 
+    // Carry the entry point in the link so it survives refreshes and new tabs.
+    const fromSelectedPortfolio = urlParams.get('from') === 'selected';
+    if (fromSelectedPortfolio) {
+        const backLink = document.querySelector('.project-back-link');
+        if (backLink) {
+            backLink.href = 'selected.html';
+            backLink.textContent = '← Selected Portfolio';
+        }
+        const portfolioLink = document.querySelector('.project-sidebar-footer a[href="selected.html"]');
+        if (portfolioLink) {
+            portfolioLink.href = 'art.html';
+            portfolioLink.textContent = 'Artwork';
+        }
+    }
+
     if (!projectId) {
         contentContainer.innerHTML = '<p>Project not found (No ID provided).</p>';
         return;

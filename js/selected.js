@@ -17,7 +17,11 @@ selectedPortfolioIds.forEach(id => {
 
     const card = document.createElement('a');
     card.className = 'project-card';
-    card.href = project.url;
+    const projectUrl = new URL(project.url, window.location.href);
+    if (projectUrl.origin === window.location.origin && /\/project(?:\.html)?$/.test(projectUrl.pathname)) {
+        projectUrl.searchParams.set('from', 'selected');
+    }
+    card.href = projectUrl.href;
 
     const imageWrapper = document.createElement('div');
     imageWrapper.className = 'card-image-wrapper';
