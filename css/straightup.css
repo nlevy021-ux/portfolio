@@ -206,6 +206,10 @@ p {
 
 .gate.is-off { display: none; }
 
+.demo-return { position: fixed; top: 18px; left: 20px; z-index: 90; color: #555; font: 13px/1.5 Inter, sans-serif; text-decoration: none; }
+.demo-return:hover { color: #111; }
+.demo-return:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
 .gate-card {
     max-width: 34em;
     text-align: left;

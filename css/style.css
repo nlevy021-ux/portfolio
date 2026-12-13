@@ -1793,7 +1793,8 @@ body.product-mode .project-section {
         aspect-ratio: 16 / 10;
     }
 
-    .product-spec {
+    .product-spec,
+    .product-spec.has-demo {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px 20px;
@@ -2536,6 +2537,15 @@ body.product-mode .project-section {
 }
 .project-return-link:hover { color: #171717; }
 .project-return-link:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
+.gallery-item[role="button"]:focus-visible,
+.lightbox button:focus-visible,
+.page-nav-link:focus-visible,
+.product-subnav-link:focus-visible { outline: 2px solid #566b55; outline-offset: 5px; }
+
+@media (max-width: 768px) {
+    .product-subnav { flex-wrap: wrap; gap: 10px 20px; overflow-x: visible; }
+    .project-content-grid, .project-section { scroll-margin-top: 88px; }
+}
 
 /* Match the SAIL/Pareidolia row while preserving both SAIL photographs. */
 .product-tile[data-project-id="sail"] .product-tile-frame,

@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const lightboxIndex = lightboxImages.length - 1;
 
             return `
-                        <figure class="gallery-item ${layoutClass}" onclick="openLightbox(${lightboxIndex})">
+                        <figure class="gallery-item ${layoutClass}" data-lightbox-index="${lightboxIndex}" role="button" tabindex="0" aria-label="View image ${lightboxIndex + 1} at full size" aria-haspopup="dialog">
                             <img src="${url}" alt="${title || project.title}">
                             ${caption}
                         </figure>
@@ -271,15 +271,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ${contentHTML}
 
-        <div id="lightbox" class="lightbox">
-            <div class="close-lightbox" onclick="closeLightbox()">&times;</div>
+        <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Project image viewer" aria-hidden="true">
+            <button type="button" class="close-lightbox" onclick="closeLightbox()" aria-label="Close image viewer">&times;</button>
             <div class="lightbox-main">
                 <div class="lightbox-image-container">
-                    <img id="lightbox-img" class="lightbox-image" src="" alt="">
+                    <img id="lightbox-img" class="lightbox-image" alt="">
                 </div>
                 <div class="lightbox-nav">
-                    <div class="nav-arrow prev" onclick="prevImage()">&#8249;</div>
-                    <div class="nav-arrow next" onclick="nextImage()">&#8250;</div>
+                    <button type="button" class="nav-arrow prev" onclick="prevImage()" aria-label="Previous image">&#8249;</button>
+                    <button type="button" class="nav-arrow next" onclick="nextImage()" aria-label="Next image">&#8250;</button>
                 </div>
             </div>
             <div class="lightbox-sidebar">
@@ -304,13 +304,13 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (isCaseStudy && caseSections.length) {
             pageNav.innerHTML = `
                 <span class="page-nav-label">On This Page</span>
-                ${heroHTML ? `<a class="page-nav-link" onclick="scrollToSection('overview')">Overview</a>` : ''}
-                ${caseSections.map(s => `<a class="page-nav-link" onclick="scrollToSection('${s.id}')">${s.label}</a>`).join('')}
-                ${galleryHTML ? `<a class="page-nav-link" onclick="scrollToSection('work')">Work</a>` : ''}
+                ${heroHTML ? `<a class="page-nav-link" href="#section-overview">Overview</a>` : ''}
+                ${caseSections.map(s => `<a class="page-nav-link" href="#section-${s.id}">${s.label}</a>`).join('')}
+                ${galleryHTML ? `<a class="page-nav-link" href="#section-work">Work</a>` : ''}
             `;
         } else if (!hasProcess) {
-            const processLink = pageNav.querySelector('a.page-nav-link[onclick*="process"]');
-            if (processLink) processLink.style.display = 'none';
+            const processLink = pageNav.querySelector('a[href="#section-process"]');
+            if (processLink) processLink.remove();
         }
     }
 
@@ -319,15 +319,15 @@ document.addEventListener('DOMContentLoaded', () => {
         subnav.className = 'product-subnav';
         subnav.setAttribute('aria-label', 'On this page');
         const overviewLink = heroHTML
-            ? `<a class="product-subnav-link" onclick="scrollToSection('overview')">Overview</a>`
+            ? `<a class="product-subnav-link" href="#section-overview">Overview</a>`
             : '';
         const demoNav = project.demoUrl
             ? `<a class="product-subnav-link" href="${project.demoUrl}">Demo</a>`
             : '';
         subnav.innerHTML = overviewLink + caseSections.map(s =>
-            `<a class="product-subnav-link" onclick="scrollToSection('${s.id}')">${s.label}</a>`
+            `<a class="product-subnav-link" href="#section-${s.id}">${s.label}</a>`
         ).join('') + (galleryHTML
-            ? `<a class="product-subnav-link" onclick="scrollToSection('work')">Work</a>`
+            ? `<a class="product-subnav-link" href="#section-work">Work</a>`
             : '') + demoNav;
         const topbar = document.querySelector('.product-topbar');
         if (topbar) topbar.after(subnav);
@@ -342,10 +342,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (project.id === 'prediction-machine') {
-        if (pageNav && !pageNav.querySelector('[onclick*="demo"]')) {
+        if (pageNav && !pageNav.querySelector('[href="#section-demo"]')) {
             const demoLink = document.createElement('a');
             demoLink.className = 'page-nav-link';
-            demoLink.setAttribute('onclick', "scrollToSection('demo')");
+            demoLink.href = '#section-demo';
             demoLink.textContent = 'Live Demo';
             const label = pageNav.querySelector('.page-nav-label');
             if (label && label.nextSibling) label.after(demoLink);
@@ -361,17 +361,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCaption = document.getElementById('lightbox-caption');
     const lightboxCounter = document.getElementById('lightbox-counter');
+    let imageTrigger = null;
 
     window.openLightbox = (index) => {
+        imageTrigger = document.activeElement;
         currentImageIndex = index;
         updateLightbox();
         lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        lightbox.querySelector('.close-lightbox').focus();
     };
 
     window.closeLightbox = () => {
         lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        imageTrigger?.focus();
     };
 
     window.prevImage = (e) => {
@@ -391,6 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = typeof imgObj === 'string' ? imgObj : imgObj.url;
 
         lightboxImg.src = url;
+        lightboxImg.alt = typeof imgObj === 'string' ? project.title : (imgObj.title || project.title);
         lightboxCounter.textContent = `${currentImageIndex + 1} / ${lightboxImages.length}`;
         lightboxCaption.innerHTML = '';
 
@@ -409,9 +416,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (e) => {
         if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Tab') {
+            const controls = [...lightbox.querySelectorAll('button, a[href]')];
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
         if (e.key === 'ArrowLeft') prevImage();
         if (e.key === 'ArrowRight') nextImage();
         if (e.key === 'Escape') closeLightbox();
+    });
+
+    contentContainer.querySelectorAll('[data-lightbox-index]').forEach(trigger => {
+        const open = () => {
+            trigger.focus({ preventScroll: true });
+            openLightbox(Number(trigger.dataset.lightboxIndex));
+        };
+        trigger.addEventListener('click', open);
+        trigger.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                open();
+            }
+        });
     });
 
     function formatMediumsWithDots(mediums) {

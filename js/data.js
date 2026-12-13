@@ -470,10 +470,10 @@ window.projects = {
             title: 'Speculum Cerebri',
             year: '2025',
             medium: 'Technology',
-            image: 'https://potrfolioimages.weebly.com/uploads/8/4/8/7/84879864/image-1039576-0_orig.jpg',
+            image: 'assets/speculum-cerebri/cover.jpg',
             description: 'An interactive installation exploring the relationship between human perception and machine vision.',
             detailedDescription: `
-                <p>Speculum Cerebri is inspired by a meta-photography experiment that questions the processes behind imaging techniques. To fully represent the process of photography, one must look beyond the relationship of art and artist and visualize the relationship between art and viewer. By capturing the unfiltered emotional and electrical response of an individual to a piece of art, the work attempts to open these processes even further. Beyond this, I find inspiration in Foucault’s The Order of Things and his reading of the Las Meninas mirror. Similar to Velazquez’s piece, which sees the mirror as a central metaphor for how the subject is caught in a recursive loop of seeing and being seen, Speculum Cerebri creates a loop where you see your own interpretation of your seeing, remaining in a constant state of both creation and interpretation. The piece pulls the external world into the half photograph/half painting by blurring what is in the image and what’s outside, placing the viewer in the role of both artist and art. The piece is no longer about depicting but about representing representation itself.</p>
+                <p>Speculum Cerebri is inspired by a meta-photography experiment that questions the processes behind imaging techniques. To fully represent the process of photography, one must look beyond the relationship of art and artist and visualize the relationship between art and viewer. By translating a viewer’s EEG activity into an evolving image, the work makes the act of looking part of how the image is produced.</p><p>Beyond this, I find inspiration in Foucault’s The Order of Things and his reading of the Las Meninas mirror. Similar to Velazquez’s piece, which sees the mirror as a central metaphor for how the subject is caught in a recursive loop of seeing and being seen, Speculum Cerebri creates a loop where you see your own interpretation of your seeing, remaining in a constant state of both creation and interpretation. </p><p>The piece pulls the external world into the half photograph/half painting by blurring what is in the image and what’s outside, placing the viewer in the role of both artist and art. The piece is no longer about depicting but about representing representation itself.</p>
             `,
             practice: 'End-to-end design and development of interactive art systems integrating hardware, software, and user experience.',
             work: 'End-to-end design and development of interactive art systems integrating hardware, software, and user experience. The work uses a combination of computer vision and projection mapping to challenge traditional notions of seeing.',
@@ -485,12 +485,12 @@ window.projects = {
                     <ol class="speculum-pipeline-steps" aria-label="Four steps from EEG capture to the final image">
                         <li><span class="speculum-step-number" aria-hidden="true">01</span><div><h3>Capture</h3><p>A four-channel OpenBCI headset captures the viewer’s live EEG signals.</p></div></li>
                         <li><span class="speculum-step-number" aria-hidden="true">02</span><div><h3>Separate bands &amp; measure power</h3><p>Signals are separated into delta, theta, alpha, beta, and gamma bands. Band power is calculated alongside a rolling baseline.</p></div></li>
-                        <li><span class="speculum-step-number" aria-hidden="true">03</span><div><h3>Derive emotional indices</h3><p>Band-power ratios and variation produce six control indices: calm, focus, dream, chaos, energy, and excitement. The indices are normalized to 0–1 and smoothed.</p></div></li>
+                        <li><span class="speculum-step-number" aria-hidden="true">03</span><div><h3>Derive emotional indices</h3><p>Band-power ratios and variation produce six control indices: calm, focus, dream, chaos, energy, and excitement. The indices are normalized to 0–1 and smoothed, forming an artist-defined mapping from signal features to visual controls.</p></div></li>
                         <li><span class="speculum-step-number" aria-hidden="true">04</span><div><h3>Generate the final image</h3><p>The leading index selects a reference image to combine with the original artwork. Other indices adjust blending, noise, the prompt, diffusion strength, and saturation to shape the final image.</p></div></li>
                     </ol>
                     <figure class="speculum-pipeline-figure">
-                        <a href="https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/screenshot-2025-07-21-095347_orig.png" target="_blank" rel="noopener" aria-label="Open the EEG-to-image system diagram at full size">
-                            <img src="https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/screenshot-2025-07-21-095347_orig.png" alt="Speculum Cerebri system diagram: EEG-to-image pipeline" loading="lazy">
+                        <a href="assets/speculum-cerebri/screenshot-2025-07-21-095347_orig.png" target="_blank" rel="noopener" aria-label="Open the EEG-to-image system diagram at full size">
+                            <img src="assets/speculum-cerebri/screenshot-2025-07-21-095347_orig.png" alt="Speculum Cerebri system diagram: EEG-to-image pipeline" loading="lazy">
                         </a>
                         <figcaption>EEG-to-image pipeline · Click to view at full size.</figcaption>
                     </figure>
@@ -511,37 +511,37 @@ window.projects = {
             url: 'project.html?id=speculum-cerebri',
             images: [
                 {
-                    url: 'https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/mona-lisa-da-vinci_orig.jpg',
+                    url: 'assets/speculum-cerebri/mona-lisa-da-vinci_orig.jpg',
                     title: 'Speculum Cerebri - Mona Lisa',
                     materials: 'TouchDesigner, Python, OpenBCI, OSC',
                     layout: 'full'
                 },
                 {
-                    url: 'https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/self-portrait-durer_orig.jpg',
+                    url: 'assets/speculum-cerebri/self-portrait-durer_orig.jpg',
                     title: 'Speculum Cerebri - Dürer',
                     materials: 'TouchDesigner, Python, OpenBCI, OSC',
                     layout: 'full'
                 },
                 {
-                    url: 'https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/cherity-salviti_orig.jpg',
-                    title: 'Speculum Cerebri - Cherity',
+                    url: 'assets/speculum-cerebri/cherity-salviti_orig.jpg',
+                    title: 'Speculum Cerebri - Charity',
                     materials: 'TouchDesigner, Python, OpenBCI, OSC',
                     layout: 'full'
                 },
                 {
-                    url: 'https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/madonna-raphael_orig.jpg',
+                    url: 'assets/speculum-cerebri/madonna-raphael_orig.jpg',
                     title: 'Speculum Cerebri - Madonna',
                     materials: 'TouchDesigner, Python, OpenBCI, OSC',
                     layout: 'full'
                 },
                 {
-                    url: 'https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/garden-bosch_orig.jpg',
+                    url: 'assets/speculum-cerebri/garden-bosch_orig.jpg',
                     title: 'Speculum Cerebri - Garden of Earthly Delights',
                     materials: 'TouchDesigner, Python, OpenBCI, OSC',
                     layout: 'full'
                 },
                 {
-                    url: 'https://noahlevyart.weebly.com/uploads/8/4/8/7/84879864/las-meninas-velasquez_orig.jpg',
+                    url: 'assets/speculum-cerebri/las-meninas-velasquez_orig.jpg',
                     title: 'Speculum Cerebri - Las Meninas',
                     materials: 'TouchDesigner, Python, OpenBCI, OSC',
                     layout: 'full'
