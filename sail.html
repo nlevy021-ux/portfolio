@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAIL · Ambient Interfaces | Noah Levy</title>
+    <meta name="description" content="Noah Levy’s brain-computer interface research at WashU’s SAIL lab: passive haptic testing, live EEG feedback for sound design, and active driving simulation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=header2">
+    <link rel="stylesheet" href="css/sail.css?v=video3">
+</head>
+<body class="product-mode sail-page">
+    <a class="sail-skip" href="#main">Skip to research</a>
+    <header class="product-topbar">
+        <a href="index.html" class="logo">NOAH LEVY</a>
+        <nav class="product-topbar-nav" aria-label="Portfolio">
+            <a href="index.html">Home</a>
+            <a href="art.html">Art Practice</a>
+            <a href="product.html">Product, AI &amp; Interaction</a>
+            <a href="selected.html">Selected Portfolio</a>
+        </nav>
+    </header>
+    <main id="main" class="sail-main">
+        <header class="sail-intro">
+            <p class="sail-eyebrow">SAIL / Ambient interfaces</p>
+            <h1>Communicating information in compromised situations.</h1>
+            <p class="sail-lede">How can sound and touch communicate information when a screen is unavailable, unsafe, or distracting?</p>
+            <p>At Washington University in St. Louis’s Sensory and Ambient Lab, I lead brain-computer interface research examining electrophysiological and perceptual responses to haptic patterns. My responsibilities span EEG acquisition and processing, protocol development, participant sessions, statistical analysis, and manuscript preparation.</p>
+            <dl class="sail-meta">
+                <div><dt>Role</dt><dd>Research Assistant<br>Brain-Computer Interfaces</dd></div>
+                <div><dt>Timeline</dt><dd>December 2025–present</dd></div>
+                <div><dt>Lab</dt><dd>SAIL · WashU<br>Jonathan Hanahan, PI</dd></div>
+                <div><dt>Research focus</dt><dd>Passive haptic testing<br>Active testing in development</dd></div>
+            </dl>
+        </header>
+        <figure class="sail-figure sail-hero">
+            <a href="assets/sail/testing-and-simulator.png" aria-label="View testing and simulator photograph at full size"><img src="assets/sail/testing-and-simulator.png" width="994" height="486" alt="Left: a seated participant wearing a haptic vest and EEG cap. Right: driving simulator setup with a steering wheel and road display."></a>
+            <figcaption><span>From passive testing to active simulation</span><span>Haptic vest + EEG recording / driving simulator</span></figcaption>
+        </figure>
+        <nav class="sail-contents" aria-label="Research sections">
+            <a href="#question">Research question</a><a href="#contribution">My contribution</a><a href="#passive">Passive testing</a><a href="#live">Live feedback</a><a href="#analysis">Analysis</a><a href="#active">Active testing</a>
+        </nav>
+        <section class="sail-section" id="question">
+            <div class="sail-section-label">01 / Research question</div>
+            <div class="sail-section-body">
+                <h2>Keep attention on the task.</h2>
+                <p>Compromised situations are physical activities in which a visual display is unavailable, unsafe, or distracting. SAIL investigates whether continuous sound and haptic feedback can convey information through peripheral sensory channels while preserving attention to the primary task.</p>
+                <p>The study examines how rhythm, intensity, texture, and spatial movement relate to perceived urgency, direction, and associated actions. Passive testing pairs EEG measurements with participant reports to characterize individual patterns; the next phase will examine how these patterns communicate information during active tasks.</p>
+            </div>
+        </section>
+        <section class="sail-section" id="contribution">
+            <div class="sail-section-label">02 / My contribution</div>
+            <div class="sail-section-body">
+                <h2>Developing the BCI research workflow.</h2>
+                <p>My primary technical contribution is the Python acquisition and processing service connecting a four-channel OpenBCI Ganglion to the research platform through BrainFlow. Channel voltages are averaged before Welch spectral estimation, using a Hann window and 50% overlap between spectral segments. Numerical integration yields absolute band power in µV²; division by total 1–45 Hz power yields relative power. Timestamped estimates and channel-quality metrics are transmitted to the browser over WebSockets.</p>
+                <div class="sail-contributions">
+                    <div><h3>Acquisition and processing</h3><p>Rolling two-second windows update every 100 milliseconds. Separate per-channel RMS estimates support signal-quality monitoring before and during recording.</p></div>
+                    <div><h3>Protocol and sessions</h3><p>Protocol development pairs timed rest and stimulation phases with urgency, intensity, and action responses. Session work includes EEG setup, quality checks, and data collection.</p></div>
+                    <div><h3>Analysis and reporting</h3><p>Custom Python analyses relate baseline-normalized EEG changes to acoustic features and participant reports, helping identify patterns for further design and testing.</p></div>
+                </div>
+            </div>
+        </section>
+        <section class="sail-section" id="passive">
+            <div class="sail-section-label">03 / Passive testing</div>
+            <div class="sail-section-body">
+                <h2>Connect the felt experience to neural response.</h2>
+                <p>We developed a protocol that incorporates quantitative EEG feedback and qualitative, participant-reported responses. Each trial pairs a 30-second rest period and 30 seconds of stimulation, followed by a survey covering action choices such as Relax/Focus, perceptual descriptions, and confidence in those responses.</p>
+                <p>During sessions, I set up the EEG recording, review per-channel RMS, and adjust electrode placement as needed. Dry electrodes at F7, Fp1, Fp2, and F8 record frontal EEG while stereo audio drives six transducers in a Woojer vest. Stimulus-onset timestamps connect each recording to its pattern and survey, using the first resting baseline as the session reference. Testing 21 patterns drawn from a library of 426 lets us compare a range of rhythms, textures, intensities, and spatial movements under consistent conditions.</p>
+                <ol class="sail-protocol" aria-label="Passive testing sequence">
+                    <li><span>01</span><h3>Calibrate</h3><p>Review per-channel RMS and adjust electrode placement as needed.</p></li>
+                    <li><span>02</span><h3>Establish a baseline</h3><p>Record 30 seconds of resting EEG as the session reference.</p></li>
+                    <li><span>03</span><h3>Deliver the pattern</h3><p>Time-stamp stimulus onset and record 30 seconds of stimulation.</p></li>
+                    <li><span>04</span><h3>Collect feedback</h3><p>Save ratings and qualitative choices with the corresponding trial.</p></li>
+                </ol>
+            </div>
+        </section>
+        <section class="sail-section" id="live">
+            <div class="sail-section-label">04 / Live EEG feedback</div>
+            <div class="sail-section-body">
+                <h2>A feedback loop for sound design.</h2>
+                <p>I extended the EEG workflow to allow a sound engineer to see their own neural response in real time and tweak patterns accordingly. The goal is to test sounds with an active user while bringing greater intention and accuracy to the pattern-production process.</p>
+                <p>The live view separates EEG activity into frequency bands and compares changes with a resting baseline, with mean power and changes from baseline saved alongside design notes. Across the dashboard, time-series graphs, radar-chart fingerprints, and band-power distributions offer different ways to read the response, making complex measurements easier to compare and use in sound design.</p>
+            </div>
+        </section>
+        <section class="sail-dashboard" aria-labelledby="dashboard-heading">
+            <div class="sail-section-label">Research software</div>
+            <h2 id="dashboard-heading">Explore, test, and interpret.</h2>
+            <p>An extensive research dashboard brings sound exploration, participant testing, and analysis into one program. Researchers can browse and filter the pattern library, preview sounds and visualizations, queue a test, monitor EEG quality, and review neural responses alongside participant feedback. The EEG service feeds timestamped band-power readings into this workflow, connecting each recording with its participant, session, trial, and pattern so the team can move from exploring a sound to examining how people respond to it.</p>
+            <figure class="sail-figure">
+                <video src="assets/sail/dashboard-explore.mp4" poster="assets/sail/dashboard-explore.jpg" width="1920" height="1080" muted loop playsinline controls preload="metadata" data-autoplay aria-label="Explore: previewing haptic patterns in the stereo-field visualization"></video>
+                <figcaption><span>Explore / Pattern library</span><span>Previewing patterns and spatial characteristics</span></figcaption>
+            </figure>
+            <figure class="sail-figure">
+                <video src="assets/sail/dashboard-paper.mp4" poster="assets/sail/dashboard-paper.jpg" width="1920" height="1080" muted loop playsinline controls preload="metadata" data-autoplay aria-label="Test: transition from baseline recording to haptic stimulation with live EEG telemetry"></video>
+                <figcaption><span>Test / Participant session</span><span>Baseline-to-stimulation transition with EEG telemetry</span></figcaption>
+            </figure>
+            <figure class="sail-figure">
+                <video src="assets/sail/dashboard-analysis.mp4" poster="assets/sail/dashboard-analysis.jpg" width="1920" height="1080" muted loop playsinline controls preload="metadata" data-autoplay aria-label="Analyze: reviewing pattern-level EEG time series, band-power distributions, and participant responses"></video>
+                <figcaption><span>Analyze / Pattern responses</span><span>EEG time series, band-power distributions, and participant feedback</span></figcaption>
+            </figure>
+        </section>
+        <section class="sail-section" id="analysis">
+            <div class="sail-section-label">05 / Data analysis</div>
+            <div class="sail-section-body">
+                <h2>Read the signals alongside the participant’s interpretation.</h2>
+                <p>I approached the analysis by asking what distinguishes patterns that people experience as urgent, directional, or steady. After restricting the dataset to patterns with at least ten valid trials from distinct participants, I calculated stimulation-minus-baseline changes in relative power across delta, theta, alpha, beta, and gamma bands. Acoustic feature extraction measured each pattern’s mean RMS energy, normalized left–right energy balance, and stereo movement—the variation in that balance over time.</p>
+                <p>Participant action choices and perceptual descriptions were clustered into related response groups, then reviewed by the research team. Correlation analysis examined relationships such as stereo movement and gamma-power change; linear regression assessed how acoustic features related to urgency ratings and directional choices. Chi-square testing examined agreement in directional responses. Comparing these neural, acoustic, and participant-reported measures identified five patterns with distinct response profiles for closer study and further testing.</p>
+            </div>
+        </section>
+        <figure class="sail-figure sail-analysis">
+            <a href="assets/sail/eeg-pattern-analysis.png" aria-label="View EEG analysis figure at full size"><img src="assets/sail/eeg-pattern-analysis.png" width="1264" height="493" loading="lazy" alt="Grouped bar chart of stimulation minus baseline relative EEG power for each tested pattern, with separate bars for gamma, beta, alpha, theta, and delta."></a>
+            <figcaption><span>Comparing EEG responses across patterns</span><span>Relative band power · stimulation minus baseline · preliminary analysis</span></figcaption>
+            <p class="sail-note">The figure shows relative-power changes, not direct measures of focus, stress, or emotion. Relative bands share a total, so changes must be interpreted together and alongside participant reports.</p>
+        </figure>
+        <section class="sail-section" id="active">
+            <div class="sail-section-label">06 / Active testing &amp; next steps</div>
+            <div class="sail-section-body">
+                <h2>Take the sound toolkit into active testing.</h2>
+                <p>We are translating findings from passive testing into a toolkit of haptic patterns for communicating information during active tasks. Current work examines how patterns associated with responses such as Left/Right, Faster/Slower, and Caution can convey actionable information while someone is focused on driving. By pairing EEG measurements with participant responses and driving performance, we are investigating whether people can interpret and act on these cues while keeping their attention on the road.</p>
+                <p>A driving simulator will provide an environment for testing how haptic patterns communicate navigation, changes in speed, or potential hazards while someone drives. My BCI work will connect EEG measurements with the cues being delivered and the participant’s actions, allowing us to compare active responses with the passive study. The goal is to refine patterns that convey useful information while keeping attention on the activity itself.</p>
+            </div>
+        </section>
+        <footer class="sail-footer">
+            <div><p class="sail-section-label">Sensory and Ambient Lab</p><p>Jonathan Hanahan, Andrew Pandji, and Noah Levy<br>Washington University in St. Louis</p><p class="sail-note">Research and development ongoing.</p></div>
+        </footer>
+    </main>
+    <script src="js/project-navigation.js?v=1"></script>
+    <script src="js/product.js?v=live"></script>
+    <script>bindAutoplayVideos(document.querySelector('.sail-dashboard'));</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 // This cross-disciplinary selection is independent of the art page filters.
 const selectedPortfolioIds = [
     'precedence',
-    'constructed-organics',
-    'f1-eeg',
-    'ai-speech-rater',
     'speculum-cerebri',
-    'pareidolia'
+    'sail',
+    'pareidolia',
+    'sculpture-render',
+    'ai-speech-rater'
 ];
 
 const selectedGrid = document.getElementById('selected-grid');
@@ -17,8 +17,9 @@ selectedPortfolioIds.forEach(id => {
 
     const card = document.createElement('a');
     card.className = 'project-card';
+    card.dataset.projectId = project.id;
     const projectUrl = new URL(project.url, window.location.href);
-    if (projectUrl.origin === window.location.origin && /\/project(?:\.html)?$/.test(projectUrl.pathname)) {
+    if (projectUrl.origin === window.location.origin) {
         projectUrl.searchParams.set('from', 'selected');
     }
     card.href = projectUrl.href;

@@ -639,6 +639,23 @@ window.projects = {
     ],
     designEngineering: [
         {
+            id: 'sail',
+            title: 'SAIL',
+            year: '2025–present',
+            medium: 'Design Engineering',
+            caseStudy: true,
+            kicker: 'Ambient interfaces',
+            role: 'Research Assistant · Brain-Computer Interfaces',
+            focus: 'Communicating information in compromised situations',
+            image: 'assets/sail/testing-and-simulator.png',
+            plate: 'bleed',
+            stage: '#e7e5df',
+            indexLine: 'Investigating how haptic patterns communicate information when a screen is unavailable, unsafe, or distracting.',
+            description: 'Brain-computer interface research connecting haptic patterns, EEG responses, and participant feedback at WashU’s SAIL lab.',
+            url: 'sail.html',
+            images: []
+        },
+        {
             id: 'sculpture-render',
             title: 'Formwork',
             year: '2026',

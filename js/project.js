@@ -12,11 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
             backLink.href = 'selected.html';
             backLink.textContent = '← Selected Portfolio';
         }
-        const portfolioLink = document.querySelector('.project-sidebar-footer a[href="selected.html"]');
-        if (portfolioLink) {
-            portfolioLink.href = 'art.html';
-            portfolioLink.textContent = 'Artwork';
-        }
     }
 
     if (!projectId) {
@@ -53,10 +48,10 @@ document.addEventListener('DOMContentLoaded', () => {
         topbar.innerHTML = `
             <a href="index.html" class="logo">NOAH LEVY</a>
             <nav class="product-topbar-nav" aria-label="Portfolio">
-                <a href="product.html">Work</a>
-                <a href="selected.html">Selected Portfolio</a>
                 <a href="index.html">Home</a>
                 <a href="art.html">Art Practice</a>
+                <a href="product.html">Product, AI &amp; Interaction</a>
+                <a href="selected.html">Selected Portfolio</a>
             </nav>
         `;
         document.body.insertBefore(topbar, document.body.firstChild);

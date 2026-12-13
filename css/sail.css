@@ -1,0 +1,61 @@
+.sail-page { color: #242622; }
+.sail-main { width: var(--product-content-width); margin: 0 auto; padding: 36px 0 100px; }
+.sail-skip { position: fixed; left: 16px; top: -80px; padding: 12px 18px; background: #fff; z-index: 100; }
+.sail-skip:focus { top: 12px; }
+.sail-page a:focus-visible { outline: 2px solid #566b55; outline-offset: 5px; }
+.sail-eyebrow, .sail-section-label, .sail-meta dt { font-size: .67rem; text-transform: uppercase; letter-spacing: .13em; color: #666b61; line-height: 1.6; }
+.sail-eyebrow { margin-bottom: 24px; }
+.sail-intro h1 { font-family: Inter, sans-serif; font-size: clamp(2.1rem, 4.7vw, 4.15rem); font-weight: 400; line-height: 1.1; letter-spacing: -.055em; max-width: 1000px; margin: 0 0 28px; }
+.sail-intro > p:not(.sail-eyebrow) { max-width: none; line-height: 1.75; font-size: 1rem; }
+.sail-intro .sail-lede { font-size: 1.25rem !important; line-height: 1.55 !important; margin-bottom: 18px; }
+.sail-meta { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr 1fr; gap: 24px; border-top: 1px solid #d4d6cd; padding-top: 24px; margin: 38px 0; }
+.sail-meta dt { margin-bottom: 8px; }
+.sail-meta dd { margin: 0; font-size: .82rem; line-height: 1.65; }
+.sail-figure { margin: 0; min-width: 0; }
+.sail-figure a { display: block; }
+.sail-figure img, .sail-figure video { display: block; width: 100%; height: auto; }
+.sail-figure figcaption { display: flex; justify-content: space-between; gap: 16px; color: #666b61; font-size: .7rem; line-height: 1.6; padding: 12px 0; }
+.sail-figure figcaption span:first-child { color: #343b30; }
+.sail-hero { margin-bottom: 26px; }
+.sail-contents { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 15px 0 22px; border-bottom: 1px solid #d4d6cd; font-size: .75rem; color: #59634f; }
+.sail-section { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 56px 0; border-bottom: 1px solid #d4d6cd; scroll-margin-top: 28px; }
+.sail-section-label { padding-top: 5px; }
+.sail-section-body h2, .sail-dashboard h2 { font-family: Inter, sans-serif; font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 400; line-height: 1.25; letter-spacing: -.035em; margin: 0 0 23px; }
+.sail-section-body > p, .sail-dashboard > p { font-size: .94rem; line-height: 1.8; max-width: 790px; margin: 0 0 18px; }
+.sail-section-body > p:last-child { margin-bottom: 0; }
+.sail-contributions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 28px 0; }
+.sail-contributions > div { border-top: 2px solid #7c8c70; padding-top: 18px; }
+.sail-contributions h3, .sail-protocol h3 { font-size: .88rem; font-weight: 500; line-height: 1.45; margin: 0 0 10px; }
+.sail-contributions p, .sail-protocol p { font-size: .8rem; line-height: 1.75; margin: 0; }
+.sail-page .sail-note { font-size: .74rem; line-height: 1.75; color: #666b61; }
+.sail-protocol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 30px 0 0; }
+.sail-protocol li { padding-top: 16px; border-top: 1px solid #aab3a0; }
+.sail-protocol li > span { display: block; color: #697c5c; font-size: .7rem; margin-bottom: 16px; }
+.sail-dashboard { padding: 50px 0 18px; border-bottom: 1px solid #d4d6cd; }
+.sail-dashboard > .sail-section-label { margin-bottom: 16px; }
+.sail-dashboard > p { max-width: none; margin-bottom: 30px; }
+.sail-dashboard .sail-figure { margin-bottom: 24px; }
+.sail-dashboard .sail-figure img, .sail-dashboard .sail-figure video { border: 1px solid #d4d6cd; }
+.sail-analysis { padding-top: 32px; }
+.sail-analysis img { background: #fff; }
+.sail-analysis > p { max-width: 790px; margin: 8px 0 0; }
+.sail-footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding: 40px 0 0; }
+.sail-footer p { max-width: 720px; font-size: .8rem; line-height: 1.75; margin: 0 0 12px; }
+.sail-footer cite { font-style: normal; }
+.sail-back { flex-shrink: 0; font-size: .78rem; border-bottom: 1px solid #9da893; padding-bottom: 6px; }
+@media (max-width: 900px) {
+    .sail-section { grid-template-columns: 160px minmax(0, 1fr); gap: 24px; }
+    .sail-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sail-contributions { grid-template-columns: 1fr; gap: 20px; }
+    .sail-protocol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sail-footer { display: block; }
+    .sail-back { display: inline-block; margin-top: 24px; }
+}
+@media (max-width: 600px) {
+    .sail-main { padding: 36px 0 64px; }
+    .sail-section { grid-template-columns: 1fr; gap: 20px; padding: 36px 0; }
+    .sail-figure figcaption { flex-direction: column; gap: 3px; }
+    .sail-intro .sail-lede { font-size: 1.08rem !important; }
+    .sail-meta { gap: 22px 16px; }
+    .sail-contents { gap: 14px 20px; }
+}

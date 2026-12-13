@@ -27,6 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const tileHTML = (project, lazy, index) => {
+        const projectUrl = new URL(project.url || '#', window.location.href);
+        if (projectUrl.origin === window.location.origin) projectUrl.searchParams.set('from', 'product');
+        const href = projectUrl.href;
         const plate = project.plate === 'inset' ? 'is-inset' : 'is-bleed';
         const stage = project.stage || '';
         const position = project.imagePosition || 'center center';
@@ -36,14 +39,14 @@ document.addEventListener('DOMContentLoaded', () => {
             : '';
 
         return `
-            <article class="product-tile ${plate}${project.mediaFit === 'contain' ? ' media-contain' : ''}"
+            <article data-project-id="${project.id}" class="product-tile ${plate}${project.mediaFit === 'contain' ? ' media-contain' : ''}"
                style="--stage: ${stage}; --pos: ${position}; --i: ${index};">
-                <a class="product-tile-frame" href="${project.url || '#'}">
+                <a class="product-tile-frame" href="${href}">
                     ${tileMedia(project, lazy)}
                 </a>
                 <div class="product-tile-caption">
                     <div class="product-tile-row">
-                        <a class="product-tile-title" href="${project.url || '#'}">${project.title}</a>
+                        <a class="product-tile-title" href="${href}">${project.title}</a>
                         <span class="product-tile-meta">${project.kicker ? `${project.kicker} · ` : ''}${project.year || ''}</span>
                     </div>
                     <p class="product-tile-line">${line}</p>
