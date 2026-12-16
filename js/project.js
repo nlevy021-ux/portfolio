@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.title = `${project.title} | Noah Levy`;
 
-    const mediumDetails = formatMediumsWithDots(project.mediums || [project.medium]);
+    const mediumDetails = formatMediums(project.mediums || [project.medium]);
     const isCaseStudy = project.caseStudy || (project.mediums || []).includes('Design Engineering');
 
     if (isCaseStudy) {
@@ -437,25 +437,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    function formatMediumsWithDots(mediums) {
+    function formatMediums(mediums) {
         const order = ['Design Engineering', 'Photography', 'Printmaking', 'Technology'];
         const tags = [...mediums]
             .sort((a, b) => order.indexOf(a) - order.indexOf(b))
             .map(m => {
                 const label = m === 'Design Engineering' ? 'Product Work' : m;
-                return `<span class="medium-tag"><span class="medium-dot ${getDotClass(m)}"></span>${label}</span>`;
+                return `<span class="medium-tag">${label}</span>`;
             })
             .join('');
         return `<span class="medium-tags">${tags}</span>`;
-    }
-
-    function getDotClass(medium) {
-        const lower = medium.toLowerCase();
-        if (lower === 'photography') return 'dot-photography';
-        if (lower === 'printmaking') return 'dot-printmaking';
-        if (lower === 'technology') return 'dot-technology';
-        if (lower === 'design engineering') return 'dot-design-engineering';
-        return 'dot-all';
     }
 
     window.scrollToSection = (section) => {
