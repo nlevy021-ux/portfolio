@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             image.addEventListener('error', () => {
                 const frame = image.parentElement;
                 const label = document.createElement('span');
-                label.textContent = 'View project ↗';
+                label.textContent = 'View project';
                 frame.classList.add('unavailable');
                 frame.replaceChildren(label);
             }, { once: true });

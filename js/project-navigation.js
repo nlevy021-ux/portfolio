@@ -1,11 +1,11 @@
 // Keep the return destination in the URL so reloads and new tabs preserve it.
 document.addEventListener('DOMContentLoaded', () => {
     const destinations = {
-        home: { href: 'index.html', label: '← Home' },
-        work: { href: 'index.html#work', label: '← Selected Work' },
-        selected: { href: 'selected.html', label: '← Selected Work' },
-        product: { href: 'product.html', label: '← Product & AI' },
-        art: { href: 'art.html', label: '← All artwork' }
+        home: { href: 'index.html', label: 'Home' },
+        work: { href: 'index.html#work', label: 'Selected Work' },
+        selected: { href: 'selected.html', label: 'Selected Work' },
+        product: { href: 'product.html', label: 'Product & AI' },
+        art: { href: 'art.html', label: 'All artwork' }
     };
     const params = new URLSearchParams(window.location.search);
     let source = params.get('from');

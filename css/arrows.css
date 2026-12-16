@@ -1,0 +1,32 @@
+/* Draw link arrows independently of the device's text and emoji fonts. */
+.card-info::after,
+.colophon a[href="#top"]::after,
+.product-tile-demo::after,
+.project-back-link::before,
+.project-return-link::before,
+.demo-return::before {
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12h20m-8-8 8 8-8 8' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E");
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -.13em;
+    background-color: currentColor;
+    -webkit-mask: var(--arrow) center / contain no-repeat;
+    mask: var(--arrow) center / contain no-repeat;
+}
+.card-info::after {
+    position: absolute;
+    top: 20px;
+    right: 0;
+    width: 21px;
+    height: 21px;
+    transform: rotate(-45deg);
+}
+.list .card-info::after { top: 50%; transform: translateY(-50%) rotate(-45deg); }
+.colophon a[href="#top"]::after { margin-left: .3em; transform: rotate(-90deg); }
+.product-tile-demo::after { margin-left: .3em; }
+.project-back-link::before, .project-return-link::before, .demo-return::before {
+    margin-right: .35em;
+    transform: rotate(180deg);
+}

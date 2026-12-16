@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const position = project.imagePosition || 'center center';
         const line = project.indexLine || project.description || '';
         const demo = project.demoUrl
-            ? `<a class="product-tile-demo" href="${project.demoUrl}"${/^https?:/i.test(project.demoUrl) ? ' target="_blank" rel="noopener"' : ''}>Live demo →</a>`
+            ? `<a class="product-tile-demo" href="${project.demoUrl}"${/^https?:/i.test(project.demoUrl) ? ' target="_blank" rel="noopener"' : ''}>Live demo</a>`
             : '';
 
         return `

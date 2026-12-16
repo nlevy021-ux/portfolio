@@ -109,7 +109,6 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
 .card-image-wrapper { aspect-ratio: 1.5; }
 .selected-video-frame video { object-fit: contain; }
 .card-info { position: relative; padding: 16px 26px 0 0; }
-.card-info::after { content: "↗"; position: absolute; right: 0; top: 12px; font-size: 24px; }
 .card-title, .product-tile-title { font: 500 23px/1.25 Arial, sans-serif; letter-spacing: -.045em; }
 .card-details, .product-tile-meta { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
 .medium-tag + .medium-tag::before { content: " / "; }
@@ -117,7 +116,6 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
 .list .project-card { display: flex; align-items: center; padding: 18px 0; gap: 3%; border-top: 1px solid var(--line); }
 .list .card-image-wrapper { width: 12%; min-width: 72px; }
 .list .card-info { flex: 1; padding: 0 36px 0 0; }
-.list .card-info::after { top: 50%; transform: translateY(-50%); }
 .portfolio .product-main { width: 100%; padding: 0; }
 .portfolio .product-tile { animation: none; margin-bottom: 0; }
 .portfolio .product-tile .product-tile-frame {
