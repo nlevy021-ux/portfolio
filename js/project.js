@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="art.html">Art Practice</a>
                 <a href="product.html">Product & AI</a>
             </nav>
-            <a class="contact" href="mailto:nlevy021@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+            <a class="contact" href="mailto:nlevy021@gmail.com">Contact</a>
         `;
         document.body.insertBefore(topbar, document.body.firstChild);
     }
