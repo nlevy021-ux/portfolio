@@ -20,7 +20,7 @@ selectedPortfolioIds.forEach(id => {
     card.dataset.projectId = project.id;
     const projectUrl = new URL(project.url, window.location.href);
     if (projectUrl.origin === window.location.origin) {
-        projectUrl.searchParams.set('from', 'selected');
+        projectUrl.searchParams.set('from', document.body.classList.contains('index-page') ? 'work' : 'selected');
     }
     card.href = projectUrl.href;
 

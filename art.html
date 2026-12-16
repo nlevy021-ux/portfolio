@@ -7,52 +7,35 @@
     <title>Art Practice | Noah Levy</title>
     <meta name="description"
         content="Photography, printmaking, and interactive work about perception, representation, and systems of seeing.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=portfolio-review1">
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="css/masthead.css">
+    <link rel="stylesheet" href="css/portfolio.css">
 </head>
-
-<body>
-    <div class="layout-container">
-        <aside class="sidebar art-sidebar">
-            <div class="sidebar-header">
-                <a href="index.html" class="logo">NOAH LEVY</a>
-            </div>
-
-            <nav class="filter-nav">
-                <div class="filter-group">
-                    <h3>Work</h3>
-                    <ul id="work-filters"></ul>
-                </div>
-
-                <div class="filter-group">
-                    <h3>Medium</h3>
-                    <ul id="medium-filters"></ul>
-                </div>
-
-                <div class="filter-group">
-                    <h3>Year</h3>
-                    <ul id="year-filters"></ul>
-                </div>
-
-                <div class="nav-links-static">
-                    <a href="index.html">Home</a>
-                    <a href="art.html" aria-current="page">Art Practice</a>
-                    <a href="product.html" class="crossover-link">Product, AI &amp; Interaction</a>
-                    <a href="selected.html" class="crossover-link">Selected Portfolio</a>
-                </div>
-            </nav>
-        </aside>
-
-        <main class="main-content">
-            <div id="project-grid" class="project-grid"></div>
-        </main>
-    </div>
-
-    <script src="js/data.js?v=portfolio-review1"></script>
-    <script src="js/main.js?v=portfolio-labels1"></script>
+<body id="top" class="portfolio art-page">
+    <header class="masthead">
+        <a href="index.html" class="wordmark"><img src="assets/mark.svg" alt="" width="46" height="44">Noah Levy</a>
+        <nav aria-label="Portfolio">
+            <a href="selected.html">Selected Work</a>
+            <a href="art.html" aria-current="page">Art Practice</a>
+            <a href="product.html">Product & AI</a>
+        </nav>
+        <a class="contact" href="mailto:nlevy021@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+        <h1>Art Practice</h1>
+        <nav class="filters" aria-label="Filter artwork">
+            <div><h2>Work</h2><ul id="work-filters"></ul></div>
+            <div><h2>Medium</h2><ul id="medium-filters"></ul></div>
+            <div><h2>Year</h2><ul id="year-filters"></ul></div>
+        </nav>
+        <div id="project-grid" class="project-grid" aria-live="polite"></div>
+    </main>
+    <footer class="colophon">
+        <span>© Noah Levy</span>
+        <a href="mailto:nlevy021@gmail.com">nlevy021@gmail.com ↗</a>
+        <a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 </body>
-
 </html>

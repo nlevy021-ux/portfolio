@@ -7,32 +7,33 @@
     <title>Product, AI &amp; Interaction | Noah Levy</title>
     <meta name="description"
         content="Product, AI, and interaction projects by Noah Levy, including ambient interface research at SAIL, creative tools, sensing, and high-stakes workflows.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=portfolio-review1">
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/masthead.css">
+    <link rel="stylesheet" href="css/portfolio.css">
 </head>
-
-<body class="product-mode">
-    <header class="product-topbar">
-        <a href="index.html" class="logo">NOAH LEVY</a>
-        <nav class="product-topbar-nav" aria-label="Portfolio">
-            <a href="index.html">Home</a>
+<body id="top" class="portfolio product-mode">
+    <header class="masthead">
+        <a href="index.html" class="wordmark"><img src="assets/mark.svg" alt="" width="46" height="44">Noah Levy</a>
+        <nav aria-label="Portfolio">
+            <a href="selected.html">Selected Work</a>
             <a href="art.html">Art Practice</a>
-            <a href="product.html" aria-current="page">Product, AI &amp; Interaction</a>
-            <a href="selected.html">Selected Portfolio</a>
+            <a href="product.html" aria-current="page">Product & AI</a>
         </nav>
+        <a class="contact" href="mailto:nlevy021@gmail.com">Contact <span aria-hidden="true">↗</span></a>
     </header>
-
     <main class="product-main">
-        <section class="product-work" aria-label="Product, AI and interaction projects">
+        <h1>Product, AI &amp; Interaction</h1>
+        <section class="product-work" aria-label="Case studies">
             <div id="product-work-root"></div>
         </section>
     </main>
-
-    <script src="js/data.js?v=portfolio-review1"></script>
-    <script src="js/product.js?v=sail-fit2"></script>
+    <footer class="colophon">
+        <span>© Noah Levy</span>
+        <a href="mailto:nlevy021@gmail.com">nlevy021@gmail.com ↗</a>
+        <a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/product.js"></script>
 </body>
-
 </html>

@@ -4,16 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const projectId = urlParams.get('id');
 
-    // Carry the entry point in the link so it survives refreshes and new tabs.
-    const fromSelectedPortfolio = urlParams.get('from') === 'selected';
-    if (fromSelectedPortfolio) {
-        const backLink = document.querySelector('.project-back-link');
-        if (backLink) {
-            backLink.href = 'selected.html';
-            backLink.textContent = '← Selected Portfolio';
-        }
-    }
-
     if (!projectId) {
         contentContainer.innerHTML = '<p>Project not found (No ID provided).</p>';
         return;
@@ -44,15 +34,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isCaseStudy) {
         document.body.classList.add('product-mode');
         const topbar = document.createElement('header');
-        topbar.className = 'product-topbar';
+        topbar.className = 'masthead';
         topbar.innerHTML = `
-            <a href="index.html" class="logo">NOAH LEVY</a>
-            <nav class="product-topbar-nav" aria-label="Portfolio">
-                <a href="index.html">Home</a>
+            <a href="index.html" class="wordmark"><img src="assets/mark.svg" alt="" width="46" height="44">Noah Levy</a>
+            <nav aria-label="Portfolio">
+                <a href="selected.html">Selected Work</a>
                 <a href="art.html">Art Practice</a>
-                <a href="product.html">Product, AI &amp; Interaction</a>
-                <a href="selected.html">Selected Portfolio</a>
+                <a href="product.html">Product & AI</a>
             </nav>
+            <a class="contact" href="mailto:nlevy021@gmail.com">Contact <span aria-hidden="true">↗</span></a>
         `;
         document.body.insertBefore(topbar, document.body.firstChild);
     }
@@ -329,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ).join('') + (galleryHTML
             ? `<a class="product-subnav-link" href="#section-work">Work</a>`
             : '') + demoNav;
-        const topbar = document.querySelector('.product-topbar');
+        const topbar = document.querySelector('.masthead');
         if (topbar) topbar.after(subnav);
     }
 

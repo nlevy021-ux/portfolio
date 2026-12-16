@@ -67,6 +67,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
 
+            const image = card.querySelector('img');
+            image.addEventListener('error', () => {
+                const frame = image.parentElement;
+                const label = document.createElement('span');
+                label.textContent = 'View project ↗';
+                frame.classList.add('unavailable');
+                frame.replaceChildren(label);
+            }, { once: true });
             gridContainer.appendChild(card);
         });
 

@@ -8,35 +8,61 @@
     <title>Noah Levy</title>
     <meta name="description"
         content="I create systems, art, and experiences that explore how people see, interpret, and interact with the world.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=portfolio-review1">
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="css/masthead.css">
+    <link rel="stylesheet" href="css/portfolio.css">
 </head>
-
-<body class="landing-page">
-    <div class="landing">
-        <a href="index.html" class="logo landing-logo">NOAH LEVY</a>
-        <h1 class="landing-statement">
-            I create systems, art, and experiences that explore how people see, interpret, and interact with the world.
-        </h1>
-        <nav class="landing-paths" aria-label="Choose a path">
-            <a class="landing-path" href="art.html">
-                <span class="landing-path-name">Art Practice</span>
-                <span class="landing-path-desc">Photography, printmaking, and experiments in perception.</span>
-            </a>
-            <a class="landing-path" href="product.html">
-                <span class="landing-path-name">Product, AI &amp; Interaction</span>
-                <span class="landing-path-desc">AI-enabled products and interactive systems that turn complex data into useful human experiences.</span>
-            </a>
-            <a class="landing-path" href="selected.html">
-                <span class="landing-path-name">Selected Portfolio</span>
-                <span class="landing-path-desc">A selection across art, products, and interactive systems.</span>
-            </a>
+<body id="top" class="portfolio index-page">
+    <header class="masthead">
+        <a href="index.html" class="wordmark"><img src="assets/mark.svg" alt="" width="46" height="44">Noah Levy</a>
+        <nav aria-label="Portfolio">
+            <a href="selected.html">Selected Work</a>
+            <a href="art.html">Art Practice</a>
+            <a href="product.html">Product & AI</a>
         </nav>
-        <a class="landing-contact" href="mailto:nlevy021@gmail.com">Contact</a>
-    </div>
+        <a class="contact" href="mailto:nlevy021@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+        <section class="intro" aria-label="Introduction">
+            <div class="statement">
+                <p class="eyebrow">Artist &amp; designer</p>
+                <h1>Noah Levy</h1>
+                <p class="description">I create systems, art, and experiences that explore how people see, interpret, and interact with the world.</p>
+                <a class="explore" href="#work">View selected work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            </div>
+            <figure class="feature" aria-label="Featured works" aria-roledescription="carousel">
+                <a class="feature-link" href="project.html?id=precedence&amp;from=home">
+                    <img width="1024" height="731" src="assets/precedence/render-07.png" alt="Stair, from Precedence" fetchpriority="high">
+                </a>
+                <figcaption>
+                    <div aria-live="polite" aria-atomic="true">
+                        <span class="counter">01 / 05</span>
+                        <a class="caption" href="project.html?id=precedence&amp;from=home">Precedence, 2026</a>
+                    </div>
+                    <button aria-label="Previous work"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+                    <button aria-label="Next work"><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+                </figcaption>
+            </figure>
+        </section>
+        <section id="work">
+            <div class="work-heading">
+                <h2>Selected Work</h2>
+                <div class="views" role="group" aria-label="Display projects">
+                    <button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor" stroke="none"><path d="M1 1h7.5v7.5H1zm10.5 0H19v7.5h-7.5zM1 11.5h7.5V19H1zm10.5 0H19V19h-7.5z"/></svg></button>
+                    <button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M1 4h18M1 10h18M1 16h18"/></svg></button>
+                </div>
+            </div>
+            <div id="selected-grid" class="project-grid"></div>
+        </section>
+    </main>
+    <footer class="colophon">
+        <span>© Noah Levy</span>
+        <a href="mailto:nlevy021@gmail.com">nlevy021@gmail.com ↗</a>
+        <a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/selected.js"></script>
+    <script src="js/feature.js"></script>
 </body>
-
 </html>

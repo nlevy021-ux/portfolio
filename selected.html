@@ -5,28 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Selected Portfolio | Noah Levy</title>
     <meta name="description" content="Selected portfolio by Noah Levy across art, products, and interactive systems.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=portfolio-review1">
-    <link rel="stylesheet" href="css/selected.css?v=portfolio-review1">
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="css/masthead.css">
+    <link rel="stylesheet" href="css/portfolio.css">
 </head>
-<body class="selected-page">
-    <header class="selected-header">
-        <a href="index.html" class="logo">NOAH LEVY</a>
+<body id="top" class="portfolio selected-page">
+    <header class="masthead">
+        <a href="index.html" class="wordmark"><img src="assets/mark.svg" alt="" width="46" height="44">Noah Levy</a>
         <nav aria-label="Portfolio">
-            <a href="index.html">Home</a>
+            <a href="selected.html" aria-current="page">Selected Work</a>
             <a href="art.html">Art Practice</a>
-            <a href="product.html">Product, AI &amp; Interaction</a>
-            <a href="selected.html" aria-current="page">Selected Portfolio</a>
+            <a href="product.html">Product & AI</a>
         </nav>
+        <a class="contact" href="mailto:nlevy021@gmail.com">Contact <span aria-hidden="true">↗</span></a>
     </header>
-    <main class="selected-main">
-        <h1>Selected Portfolio</h1>
+    <main>
+        <h1>Selected Work</h1>
         <div id="selected-grid" class="project-grid"></div>
     </main>
-    <script src="js/data.js?v=portfolio-review1"></script>
-    <script src="js/product.js?v=live"></script>
-    <script src="js/selected.js?v=sail-fit3"></script>
+    <footer class="colophon">
+        <span>© Noah Levy</span>
+        <a href="mailto:nlevy021@gmail.com">nlevy021@gmail.com ↗</a>
+        <a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/selected.js"></script>
 </body>
 </html>
