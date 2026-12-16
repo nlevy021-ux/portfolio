@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <nav aria-label="Portfolio">
                 <a href="selected.html">Selected Work</a>
                 <a href="art.html">Art Practice</a>
-                <a href="product.html">Product & AI</a>
+                <a href="product.html">AI &amp; Interaction</a>
             </nav>
             <a class="contact" href="mailto:nlevy021@gmail.com">Contact</a>
         `;

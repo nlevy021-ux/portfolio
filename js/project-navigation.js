@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
         home: { href: 'index.html', label: 'Home' },
         work: { href: 'index.html#work', label: 'Selected Work' },
         selected: { href: 'selected.html', label: 'Selected Work' },
-        product: { href: 'product.html', label: 'Product & AI' },
+        product: { href: 'product.html', label: 'AI & Interaction' },
         art: { href: 'art.html', label: 'All artwork' }
     };
     const params = new URLSearchParams(window.location.search);
