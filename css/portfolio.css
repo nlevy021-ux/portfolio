@@ -29,18 +29,10 @@ svg:not([fill]) { stroke: currentColor; stroke-width: 1.6; fill: none; }
     padding: clamp(42px, 4.4vw, 80px) 0 clamp(40px, 4vw, 72px);
 }
 .statement { padding-bottom: 52px; }
-.eyebrow, .counter, .filters h2 {
+.counter, .filters h2 {
     font: 12px/1.4 "SFMono-Regular", Consolas, monospace;
     text-transform: uppercase;
     letter-spacing: .08em;
-}
-.eyebrow { display: flex; align-items: center; gap: 11px; }
-.eyebrow::before {
-    content: "";
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
 }
 h1, .work-heading h2 {
     font-weight: 500;
@@ -51,7 +43,7 @@ h1, .work-heading h2 {
 main > h1 { margin: .92em 0 .72em; }
 .statement h1 {
     font-size: min(8.05vw, 139px);
-    margin: .17em 0 .23em -.045em;
+    margin: 0 0 .23em -.045em;
     letter-spacing: -.085em;
 }
 .description {
