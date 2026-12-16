@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const topbar = document.createElement('header');
         topbar.className = 'masthead';
         topbar.innerHTML = `
-            <a href="index.html" class="wordmark"><img src="assets/mark.svg" alt="" width="46" height="44">Noah Levy</a>
+            <a href="index.html" class="wordmark">Noah Levy</a>
             <nav aria-label="Portfolio">
                 <a href="selected.html">Selected Work</a>
                 <a href="art.html">Art Practice</a>
