@@ -715,35 +715,28 @@ window.projects = {
             images: []
         },
         {
-            id: 'straightup',
-            title: 'StraightUP',
+            id: 'ai-speech-rater',
+            title: 'Undertone',
             year: '2026',
             medium: 'Design Engineering',
             caseStudy: true,
             kicker: 'Ambient interfaces',
-            role: 'Product Manager',
+            role: 'Product Manager, AI Engineer',
             focus: 'Ambient interfaces',
-            stack: ['Python', 'MediaPipe', 'OpenCV'],
+            stack: ['wav2vec2', 'Python', 'Streamlit'],
             plate: 'bleed',
-            stage: '#f4f1ea',
-            image: 'assets/straightup/poster.jpg',
-            heroVideo: 'assets/straightup/demo.mp4?v=obs',
+            stage: '#0c0d10',
+            image: 'assets/ai-speech-rater/poster.jpg',
+            heroVideo: 'assets/ai-speech-rater/demo.mp4',
             imagePosition: 'center center',
-            indexLine: 'A workstation that delivers subtle, ambient feedback when desk posture begins to slip.',
-            description: 'StraightUP is a passive posture-correcting interface that turns the workstation itself into feedback.',
-            demoUrl: 'straightup.html',
-            overview: `<p>StraightUP is a passive posture-correcting interface that turns the workstation itself into feedback. As a person leans toward the screen, the page gradually darkens, making posture visible without interrupting the task.</p>`,
-            problem: `<p>Long periods of poor posture at a screen can contribute to neck and back pain, muscle strain, reduced mobility, and longer-term musculoskeletal issues. Existing tools often rely on wearables, braces, or frequent notifications, which can be restrictive, disruptive, or easy to ignore.</p>`,
-            users: `<p><strong>Desk workers and students:</strong> Need subtle, continuous posture feedback during long computer sessions, without pausing their work.</p>
-                <p><strong>Physical therapy patients:</strong> Need support maintaining posture habits between appointments, when clinicians cannot provide real-time guidance.</p>
-                <p><strong>Workplace wellness teams:</strong> Need a lightweight way to encourage healthier desk habits without requiring employees to wear specialized devices.</p>`,
-            build: `<p>StraightUP uses a standard webcam and a Python computer-vision pipeline built with MediaPipe Pose and OpenCV. At setup, the user sits upright for several seconds while the system records a personal posture baseline from facial and upper-body landmarks, including head position, shoulder alignment, neck angle, and torso lean.</p>
-                <p>Each incoming camera frame is compared against that baseline to detect forward head movement, hunching, and leaning toward the screen. The raw measurements are smoothed over time to prevent momentary movements from triggering feedback. They are then combined into a single posture-intensity value from 0 to 1.</p>
-                <p>That value controls the interface in real time: mild drift gradually dims the page, sustained poor posture brings forward the FIX POSTURE prompt, and returning to baseline restores the workspace. A live spine visualization mirrors the same landmark data so users can see the feedback loop during testing.</p>`,
-            url: 'project.html?id=straightup',
-            images: [
-                { url: 'assets/straightup/ui.png', title: 'On-device console', materials: 'Camera · baseline · posture checks', layout: 'full' }
-            ]
+            indexLine: 'An in-ear AI cue that discreetly flags shifts in conversational tone.',
+            description: 'Undertone is a discreet, in-ear speech interface that identifies emotional shifts in conversation and delivers a private audio cue through a single earbud.',
+            overview: `<p>Undertone is a discreet, in-ear speech interface that identifies emotional shifts in conversation and delivers a private audio cue through a single earbud.</p>`,
+            problem: `<p>Much of a conversation’s meaning is carried through tone, not just words. A phrase like “it’s fine” can communicate reassurance, frustration, or sadness depending on how it is said. For people who find these emotional cues difficult to interpret, that information can be easy to miss in real time. Any support also needs to be relayed discreetly, without interrupting the conversation or changing its natural flow.</p>`,
+            users: `<p><strong>Neurodivergent listeners:</strong> Need optional, real-time support recognizing emotional shifts in conversation, delivered privately without interrupting the exchange.</p>`,
+            build: `<p>I connected a speech-emotion model to a Python listening loop and spoken feedback. A Streamlit prototype shows the predictions and recent detections while I develop an interaction intended for a single earbud.</p>`,
+            url: 'project.html?id=ai-speech-rater',
+            images: []
         },
         {
             id: 'news-dashboard',
@@ -785,6 +778,37 @@ window.projects = {
             ]
         },
         {
+            id: 'straightup',
+            title: 'StraightUP',
+            year: '2026',
+            medium: 'Design Engineering',
+            caseStudy: true,
+            kicker: 'Ambient interfaces',
+            role: 'Product Manager',
+            focus: 'Ambient interfaces',
+            stack: ['Python', 'MediaPipe', 'OpenCV'],
+            plate: 'bleed',
+            stage: '#f4f1ea',
+            image: 'assets/straightup/poster.jpg',
+            heroVideo: 'assets/straightup/demo.mp4?v=obs',
+            imagePosition: 'center center',
+            indexLine: 'A workstation that delivers subtle, ambient feedback when desk posture begins to slip.',
+            description: 'StraightUP is a passive posture-correcting interface that turns the workstation itself into feedback.',
+            demoUrl: 'straightup.html',
+            overview: `<p>StraightUP is a passive posture-correcting interface that turns the workstation itself into feedback. As a person leans toward the screen, the page gradually darkens, making posture visible without interrupting the task.</p>`,
+            problem: `<p>Long periods of poor posture at a screen can contribute to neck and back pain, muscle strain, reduced mobility, and longer-term musculoskeletal issues. Existing tools often rely on wearables, braces, or frequent notifications, which can be restrictive, disruptive, or easy to ignore.</p>`,
+            users: `<p><strong>Desk workers and students:</strong> Need subtle, continuous posture feedback during long computer sessions, without pausing their work.</p>
+                <p><strong>Physical therapy patients:</strong> Need support maintaining posture habits between appointments, when clinicians cannot provide real-time guidance.</p>
+                <p><strong>Workplace wellness teams:</strong> Need a lightweight way to encourage healthier desk habits without requiring employees to wear specialized devices.</p>`,
+            build: `<p>StraightUP uses a standard webcam and a Python computer-vision pipeline built with MediaPipe Pose and OpenCV. At setup, the user sits upright for several seconds while the system records a personal posture baseline from facial and upper-body landmarks, including head position, shoulder alignment, neck angle, and torso lean.</p>
+                <p>Each incoming camera frame is compared against that baseline to detect forward head movement, hunching, and leaning toward the screen. The raw measurements are smoothed over time to prevent momentary movements from triggering feedback. They are then combined into a single posture-intensity value from 0 to 1.</p>
+                <p>That value controls the interface in real time: mild drift gradually dims the page, sustained poor posture brings forward the FIX POSTURE prompt, and returning to baseline restores the workspace. A live spine visualization mirrors the same landmark data so users can see the feedback loop during testing.</p>`,
+            url: 'project.html?id=straightup',
+            images: [
+                { url: 'assets/straightup/ui.png', title: 'On-device console', materials: 'Camera · baseline · posture checks', layout: 'full' }
+            ]
+        },
+        {
             id: 'attention-mvp',
             title: 'FocusMap',
             year: '2026',
@@ -816,30 +840,6 @@ window.projects = {
                 { url: 'assets/attention-mvp/grid-method.png', title: 'Region Grid Model', materials: '6×10 dwell cells · 7-point calibration', layout: 'full' },
                 { url: 'assets/attention-mvp/cover.png', title: 'Gaze Scan Path', materials: 'Fixations + scan path', layout: 'full' }
             ]
-        },
-        {
-            id: 'ai-speech-rater',
-            title: 'Undertone',
-            year: '2026',
-            medium: 'Design Engineering',
-            caseStudy: true,
-            kicker: 'Ambient interfaces',
-            role: 'Product Manager, AI Engineer',
-            focus: 'Ambient interfaces',
-            stack: ['wav2vec2', 'Python', 'Streamlit'],
-            plate: 'bleed',
-            stage: '#0c0d10',
-            image: 'assets/ai-speech-rater/poster.jpg',
-            heroVideo: 'assets/ai-speech-rater/demo.mp4',
-            imagePosition: 'center center',
-            indexLine: 'An in-ear AI cue that discreetly flags shifts in conversational tone.',
-            description: 'Undertone is a discreet, in-ear speech interface that identifies emotional shifts in conversation and delivers a private audio cue through a single earbud.',
-            overview: `<p>Undertone is a discreet, in-ear speech interface that identifies emotional shifts in conversation and delivers a private audio cue through a single earbud.</p>`,
-            problem: `<p>Much of a conversation’s meaning is carried through tone, not just words. A phrase like “it’s fine” can communicate reassurance, frustration, or sadness depending on how it is said. For people who find these emotional cues difficult to interpret, that information can be easy to miss in real time. Any support also needs to be relayed discreetly, without interrupting the conversation or changing its natural flow.</p>`,
-            users: `<p><strong>Neurodivergent listeners:</strong> Need optional, real-time support recognizing emotional shifts in conversation, delivered privately without interrupting the exchange.</p>`,
-            build: `<p>I connected a speech-emotion model to a Python listening loop and spoken feedback. A Streamlit prototype shows the predictions and recent detections while I develop an interaction intended for a single earbud.</p>`,
-            url: 'project.html?id=ai-speech-rater',
-            images: []
         },
         {
             id: 'switchboard',
