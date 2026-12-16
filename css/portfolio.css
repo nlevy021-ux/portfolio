@@ -109,12 +109,11 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
 .views button[aria-pressed=true] { color: var(--ink); background: #eaeae5; }
 .views button:hover { color: var(--accent); }
 .views svg { width: 17px; }
-.project-grid {
+.project-grid, #product-work-root {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 48px 2vw;
 }
-#selected-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card-image-wrapper { aspect-ratio: 1.5; }
 .selected-video-frame video { object-fit: contain; }
 .card-info { position: relative; padding: 16px 26px 0 0; }
@@ -128,7 +127,13 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
 .list .card-info { flex: 1; padding: 0 36px 0 0; }
 .list .card-info::after { top: 50%; transform: translateY(-50%); }
 .portfolio .product-main { width: 100%; padding: 0; }
-.product-work { max-width: 1200px; margin: auto; }
+.portfolio .product-tile { animation: none; margin-bottom: 0; }
+.portfolio .product-tile .product-tile-frame {
+    width: 100%;
+    margin-inline: 0;
+    aspect-ratio: 80 / 41;
+}
+.product-tile-row { flex-direction: column; align-items: flex-start; gap: 2px; }
 .product-tile-meta { font-size: 12px; white-space: normal; }
 .product-tile-line { font-size: 16px; color: var(--muted); }
 .filters {
@@ -152,7 +157,6 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
 }
 @media (max-width: 1000px) {
     .filters { font-size: clamp(14px, 1.65vw, 16px); }
-    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .statement { padding-bottom: 24px; }
     .counter::after { width: 20px; margin: 0 10px; }
 }
@@ -174,14 +178,12 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
     .filters ul:not(#work-filters) { justify-content: space-between; }
 }
 @media (max-width: 580px) {
-    .project-grid, #selected-grid { grid-template-columns: 1fr; gap: 34px; }
+    .project-grid, #product-work-root { grid-template-columns: 1fr; gap: 34px; }
     .list .card-title { font-size: 19px; }
     .list .card-details { font-size: 12px; }
     .work-heading h2 { font-size: 30px; }
 }
 
-.portfolio .product-tile-frame { width: 100%; margin-inline: 0; }
-.portfolio .product-tile { animation: none; }
 .card-image-wrapper.unavailable {
     display: grid;
     place-items: center;
