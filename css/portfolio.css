@@ -131,9 +131,15 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
 .product-work { max-width: 1200px; margin: auto; }
 .product-tile-meta { font-size: 12px; white-space: normal; }
 .product-tile-line { font-size: 16px; color: var(--muted); }
-.filters { display: flex; flex-wrap: wrap; gap: 18px 4vw; margin-bottom: 40px; }
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px 24px;
+    margin-bottom: 40px;
+}
 .filters h2 { margin-bottom: 8px; color: var(--muted); }
-.filters ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.filters ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px clamp(12px, 1.6vw, 28px); }
 .filter-btn { padding: 4px 0; border-bottom: 1px solid transparent; }
 .filter-btn.active { color: var(--accent); border-color: currentColor; }
 .selected-work-star { display: none; }
@@ -145,6 +151,7 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
     .project-card:hover img, .feature-link:hover img { transform: scale(1.035); }
 }
 @media (max-width: 1000px) {
+    .filters { font-size: clamp(14px, 1.65vw, 16px); }
     .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .statement { padding-bottom: 24px; }
     .counter::after { width: 20px; margin: 0 10px; }
@@ -162,7 +169,9 @@ figcaption button:hover { color: white; background: var(--ink); border-color: va
     .work-heading { padding: 24px 0; }
     .colophon { grid-template-columns: 1fr auto; row-gap: 12px; margin-top: 55px; }
     .colophon a:nth-child(2) { grid-row: 2; }
-    .filters { flex-direction: column; }
+    .filters { flex-direction: column; font-size: clamp(14px, 4vw, 16px); }
+    .filters ul { column-gap: 10px; }
+    .filters ul:not(#work-filters) { justify-content: space-between; }
 }
 @media (max-width: 580px) {
     .project-grid, #selected-grid { grid-template-columns: 1fr; gap: 34px; }
